@@ -65,7 +65,7 @@
 
   /* Reveal on scroll */
   var revealTargets = document.querySelectorAll(
-    '.section-head, .card, .service-card, .brand-block, .include-grid, .benefit-grid li, .price-table, .check-steps li, .capacity, .shot, .cert, .area-card, .area-tags, .cert-facts'
+    '.section-head, .card, .service-card, .brand-block, .poster, .shot, .cert, .area-card, .area-tags, .cert-facts, .store-photo'
   );
   if ('IntersectionObserver' in window) {
     revealTargets.forEach(function (el) { el.classList.add('reveal'); });

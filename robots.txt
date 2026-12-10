@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rkdtjdals1231-cmd.github.io/bubuallcare/sitemap.xml
