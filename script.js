@@ -80,6 +80,170 @@
     revealTargets.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- 시공후기 (당근 · 숨고) ---------- */
+  var rvGrid = document.getElementById('rvGrid');
+  var rvMoreBtn = document.getElementById('rvMore');
+  var rvLoading = document.getElementById('rvLoading');
+  var rvTabs = Array.prototype.slice.call(document.querySelectorAll('.rv-tab'));
+
+  if (rvGrid) {
+    var RV_STEP = 9;
+    var rvRoot = [];
+    var rvList = [];
+    var rvFilter = 'all';
+    var rvShown = 0;
+
+    function rvEsc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function rvStars(n) {
+      var v = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+      return '★★★★★'.slice(0, v) + '☆☆☆☆☆'.slice(0, 5 - v);
+    }
+
+    function rvPhotoHtml(r) {
+      var photos = r.photos || [];
+      if (!photos.length) return '';
+      var head = photos.length > 4 ? 3 : photos.length;
+      var out = [];
+      photos.forEach(function (p, i) {
+        out.push(
+          '<button class="rv-photo' + (i >= head ? ' is-extra' : '') + '" type="button"' +
+          ' data-full="' + rvEsc(p.src) + '"' +
+          ' aria-label="' + rvEsc(r.date + ' ' + r.category + ' 시공 후기 사진 ' + (i + 1)) + ' 크게 보기">' +
+          '<img src="' + rvEsc(p.src) + '" alt="' + rvEsc(r.category + ' 시공 후기 사진') + '"' +
+          ' width="' + (p.w || 800) + '" height="' + (p.h || 800) + '" loading="lazy" decoding="async"></button>'
+        );
+      });
+      if (photos.length > 4) {
+        out.push('<button class="rv-photo-more" type="button" aria-label="사진 더 보기">+' + (photos.length - head) + '</button>');
+      }
+      var cols = photos.length >= 4 ? 4 : (photos.length === 3 ? 3 : 2);
+      return '<div class="rv-photos" style="grid-template-columns:repeat(' + cols + ',1fr)">' + out.join('') + '</div>';
+    }
+
+    function rvCardHtml(r) {
+      var long = (r.body || '').length > 175;
+      return '<article class="rv-card">' +
+        '<div class="rv-top">' +
+          '<span class="rv-plat rv-plat--' + (r.platform === '당근' ? 'daangn' : 'soomgo') + '">' + rvEsc(r.platform) + '</span>' +
+          '<span class="rv-cat">' + rvEsc(r.category) + '</span>' +
+          '<span class="rv-date">' + rvEsc(r.date) + '</span>' +
+        '</div>' +
+        '<div class="rv-stars" aria-label="별점 ' + rvEsc(r.rating) + '점">' + rvStars(r.rating) + '</div>' +
+        '<div class="rv-meta"><strong>' + rvEsc(r.author) + '</strong>' +
+          (r.region ? '<span>' + rvEsc(r.region) + '</span>' : '') + '</div>' +
+        '<p class="rv-body">' + rvEsc(r.body) + '</p>' +
+        (long ? '<button class="rv-toggle" type="button">후기 전문 보기</button>' : '') +
+        rvPhotoHtml(r) +
+        (r.reply ? '<details class="rv-reply"><summary>사장님 답글</summary><p>' + rvEsc(r.reply) + '</p></details>' : '') +
+        '</article>';
+    }
+
+    function rvUpdateMore() {
+      if (!rvMoreBtn) return;
+      var rest = rvList.length - rvShown;
+      if (rest > 0) {
+        rvMoreBtn.hidden = false;
+        rvMoreBtn.textContent = '후기 더보기 (' + rest + '건)';
+      } else {
+        rvMoreBtn.hidden = true;
+      }
+    }
+
+    function rvAppend(from, to) {
+      var html = '';
+      for (var i = from; i < to; i++) html += rvCardHtml(rvList[i]);
+      if (html) rvGrid.insertAdjacentHTML('beforeend', html);
+      rvShown = to;
+      rvUpdateMore();
+    }
+
+    function rvRender() {
+      rvList = rvFilter === 'all' ? rvRoot : rvRoot.filter(function (r) { return r.category === rvFilter; });
+      rvGrid.innerHTML = '';
+      if (!rvList.length) {
+        rvGrid.innerHTML = '<p class="rv-empty">해당 카테고리의 후기가 아직 없습니다.</p>';
+        rvShown = 0;
+        rvUpdateMore();
+        return;
+      }
+      rvAppend(0, Math.min(RV_STEP, rvList.length));
+    }
+
+    if (rvMoreBtn) {
+      rvMoreBtn.addEventListener('click', function () {
+        rvAppend(rvShown, Math.min(rvShown + RV_STEP, rvList.length));
+      });
+    }
+
+    rvTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        rvTabs.forEach(function (t) {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        rvFilter = tab.getAttribute('data-cat') || 'all';
+        rvRender();
+      });
+    });
+
+    /* 후기 카드 안의 사진 확대 · 사진 더 보기 · 긴 후기 펼치기 */
+    rvGrid.addEventListener('click', function (e) {
+      var el = e.target;
+      if (!el || !el.closest) return;
+
+      var photo = el.closest('.rv-photo');
+      if (photo) {
+        var img = photo.querySelector('img');
+        openLightbox(photo.getAttribute('data-full'), img ? img.alt : '');
+        return;
+      }
+
+      var moreBtn = el.closest('.rv-photo-more');
+      if (moreBtn) {
+        var wrap = moreBtn.parentNode;
+        Array.prototype.forEach.call(wrap.querySelectorAll('.rv-photo.is-extra'), function (p) {
+          p.classList.remove('is-extra');
+        });
+        moreBtn.remove();
+        return;
+      }
+
+      var toggle = el.closest('.rv-toggle');
+      if (toggle) {
+        var card = toggle.closest('.rv-card');
+        var body = card ? card.querySelector('.rv-body') : null;
+        if (body) body.classList.add('is-open');
+        toggle.remove();
+      }
+    });
+
+    fetch('reviews_data.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        rvRoot = (data.reviews || []).slice().sort(function (a, b) {
+          return String(b.sort || b.date).localeCompare(String(a.sort || a.date));
+        });
+        if (rvLoading) rvLoading.hidden = true;
+        rvRender();
+      })
+      .catch(function () {
+        if (rvLoading) {
+          rvLoading.hidden = false;
+          rvLoading.textContent = '후기를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+        }
+      });
+  }
+
   /* Year */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

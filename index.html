@@ -147,6 +147,7 @@
       <a href="#price">추가요금</a>
       <a href="#check">상담 체크</a>
       <a href="#gallery">시공사진</a>
+      <a href="#reviews">시공후기</a>
       <a href="#cert">자격·인증</a>
       <a class="nav-call" href="tel:010-2115-9363">010-2115-9363</a>
     </nav>
@@ -474,6 +475,39 @@
       </figure>
     </div>
     <p class="gallery-note">에어컨 이전설치 현장 사진은 촬영되는 대로 이곳에 추가됩니다.</p>
+  </div>
+</section>
+
+<!-- ===== 시공후기 (당근 · 숨고) ===== -->
+<section class="section section--panel" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span> 실제 고객 후기</p>
+      <h2 id="reviews-title">당근 · 숨고에서 받은 <em>진짜 시공후기</em></h2>
+      <p class="section-desc">보일러·에어컨 시공부터 이사·입주청소까지, 당근과 숨고에 직접 남겨주신 후기를 한곳에 모았습니다. 모든 탭에서 <strong>최신 날짜순</strong>으로 보실 수 있습니다.</p>
+    </div>
+
+    <div class="rv-summary">
+      <span class="rv-score rv-score--daangn"><span class="rv-score-name">당근</span><strong>5.0</strong><span class="rv-score-meta">후기 10건</span></span>
+      <span class="rv-score rv-score--soomgo"><span class="rv-score-name">숨고</span><strong>5.0</strong><span class="rv-score-meta">후기 121건</span></span>
+      <p class="rv-total">총 <strong>131건</strong> 실제 고객 후기 · 보일러 · 에어컨 · 이사/입주청소</p>
+    </div>
+
+    <div class="rv-tabs" role="tablist" aria-label="후기 카테고리">
+      <button class="rv-tab is-active" type="button" role="tab" aria-selected="true" data-cat="all">전체 <span>131</span></button>
+      <button class="rv-tab" type="button" role="tab" aria-selected="false" data-cat="보일러">보일러 <span>33</span></button>
+      <button class="rv-tab" type="button" role="tab" aria-selected="false" data-cat="에어컨">에어컨 <span>51</span></button>
+      <button class="rv-tab" type="button" role="tab" aria-selected="false" data-cat="청소">청소(이사·입주) <span>47</span></button>
+    </div>
+
+    <div class="rv-grid" id="rvGrid" aria-live="polite"></div>
+    <p class="rv-loading" id="rvLoading">후기를 불러오는 중입니다…</p>
+    <noscript><p class="rv-loading">후기 목록을 보시려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+    <div class="rv-foot">
+      <button class="btn btn--line rv-more" id="rvMore" type="button" hidden>후기 더보기</button>
+      <p class="rv-note">당근 · 숨고 프로필에 공개된 후기를 그대로 옮겨 적었습니다. 후기 사진 일부는 시공하면서 사장님이 함께 올린 사진입니다.</p>
+    </div>
   </div>
 </section>
 
@@ -1203,6 +1237,7 @@
       <a href="#price">추가요금 안내</a>
       <a href="#check">상담 체크리스트</a>
       <a href="#gallery">시공 사진</a>
+      <a href="#reviews">시공후기</a>
       <a href="#cert">자격·인증</a>
     </div>
   </div>
