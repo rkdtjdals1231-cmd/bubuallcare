@@ -407,15 +407,31 @@ em{font-style:normal}
 .store-photo figcaption span{color:var(--text-mute)}
 .area-grid h2{font-size:clamp(24px,3.1vw,36px);font-weight:900}
 .area-grid h2 em{color:var(--cool-soft)}
-.area-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-.area-tags li{
-  font-size:13.5px;font-weight:600;color:#d6e3f0;
-  padding:9px 15px;border-radius:999px;
-  background:rgba(255,255,255,.05);border:1px solid var(--line);
+.area-blocks{display:grid;gap:16px;margin-top:26px}
+.area-block{
+  padding:18px 18px 20px;border-radius:20px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
 }
-.area-tags li.area-tag--warm{
-  color:#ffcf9e;background:rgba(255,122,26,.12);border-color:rgba(255,122,26,.42);
+.area-block-title{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;
+  font-size:15px;font-weight:800;color:#fff;margin:0 0 12px;
 }
+.area-block-title small{font-size:12px;font-weight:600;color:var(--cool-soft)}
+.area-chips{
+  list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;
+}
+.area-chips li{
+  font-size:12.3px;font-weight:600;color:#d6e3f0;text-align:center;
+  padding:7px 4px;border-radius:9px;white-space:nowrap;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+}
+.area-outskirt{
+  margin-top:14px;padding:12px 16px;border-radius:12px;
+  font-size:12.8px;line-height:1.6;color:#ffcf9e;
+  background:rgba(255,122,26,.1);border:1px solid rgba(255,122,26,.32);
+}
+.area-outskirt strong{color:#fff;font-weight:800}
 .area-card{
   margin-top:26px;padding:30px;border-radius:22px;
   background:linear-gradient(160deg,rgba(60,194,245,.1),rgba(255,255,255,.02));
@@ -584,6 +600,9 @@ em{font-style:normal}
   .brand-badge span{font-size:17px}
   .poster .poster-btn{border-radius:20px}
   .footer-brand img{width:150px}
+  .area-block{padding:16px 14px 18px;border-radius:16px}
+  .area-chips{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px}
+  .area-chips li{font-size:11.6px;padding:6px 2px;border-radius:8px}
 }
 
 @media (max-width:900px) and (max-height:780px){
