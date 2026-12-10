@@ -80,7 +80,7 @@
     revealTargets.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- 시공후기 (당근 · 숨고) ---------- */
+  /* ---------- 시공후기 (온라인 플랫폼 후기) ---------- */
   var rvGrid = document.getElementById('rvGrid');
   var rvMoreBtn = document.getElementById('rvMore');
   var rvLoading = document.getElementById('rvLoading');
@@ -129,7 +129,6 @@
       var long = (r.body || '').length > 175;
       return '<article class="rv-card">' +
         '<div class="rv-top">' +
-          '<span class="rv-plat rv-plat--' + (r.platform === '당근' ? 'daangn' : 'soomgo') + '">' + rvEsc(r.platform) + '</span>' +
           '<span class="rv-cat">' + rvEsc(r.category) + '</span>' +
           '<span class="rv-date">' + rvEsc(r.date) + '</span>' +
         '</div>' +
