@@ -417,15 +417,49 @@ em{font-style:normal}
   font-size:15px;font-weight:800;color:#fff;margin:0 0 12px;
 }
 .area-block-title small{font-size:12px;font-weight:600;color:var(--cool-soft)}
-.area-chips{
+/* 구·시·군별 읍·면·동 목록 (접기/펼치기) */
+.area-details{display:grid;gap:8px;margin-top:2px}
+.area-cd{
+  border-radius:14px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);overflow:hidden;
+}
+.area-cd[open]{background:rgba(255,255,255,.055);border-color:rgba(60,194,245,.32)}
+.area-cd > summary{
+  display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;
+  padding:11px 14px;font-size:13.5px;font-weight:700;color:#e7f1fa;
+}
+.area-cd > summary::-webkit-details-marker{display:none}
+.area-cd > summary:focus-visible{outline:2px solid var(--cool-soft);outline-offset:-2px}
+.area-cd > summary::after{
+  content:"+";margin-left:auto;font-size:15px;font-weight:700;
+  line-height:1;color:var(--cool-soft);
+}
+.area-cd[open] > summary::after{content:"–"}
+.area-cd-name{flex:0 1 auto}
+.area-cd-count{font-size:11.5px;font-weight:600;color:var(--text-mute);white-space:nowrap}
+.area-cd-body{padding:0 12px 12px}
+.area-dong-list{
   list-style:none;margin:0;padding:0;display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;
+  grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:4px;
 }
-.area-chips li{
-  font-size:12.3px;font-weight:600;color:#d6e3f0;text-align:center;
-  padding:7px 4px;border-radius:9px;white-space:nowrap;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+.area-dong-list li{
+  font-size:11.8px;font-weight:600;color:#cfdded;text-align:center;
+  padding:5px 2px;border-radius:7px;white-space:nowrap;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);
 }
+.area-legal{margin:8px 2px 0;font-size:11.5px;line-height:1.7;color:var(--text-mute)}
+.area-legal span{
+  display:inline-block;margin-right:6px;padding:1px 6px;border-radius:6px;
+  font-size:10.5px;font-weight:700;color:var(--cool-soft);
+  background:rgba(60,194,245,.12);border:1px solid rgba(60,194,245,.25);
+}
+.area-sub + .area-sub{margin-top:12px}
+.area-sub-title{
+  display:flex;align-items:baseline;gap:8px;margin:4px 2px 7px;
+  font-size:12.8px;font-weight:800;color:#fff;
+}
+.area-sub-title span{font-size:11px;font-weight:600;color:var(--text-mute)}
+.area-hint{margin-top:10px;font-size:12px;color:var(--text-mute)}
 .area-outskirt{
   margin-top:14px;padding:12px 16px;border-radius:12px;
   font-size:12.8px;line-height:1.6;color:#ffcf9e;
@@ -601,8 +635,10 @@ em{font-style:normal}
   .poster .poster-btn{border-radius:20px}
   .footer-brand img{width:150px}
   .area-block{padding:16px 14px 18px;border-radius:16px}
-  .area-chips{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px}
-  .area-chips li{font-size:11.6px;padding:6px 2px;border-radius:8px}
+  .area-dong-list{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:3px}
+  .area-dong-list li{font-size:11px;padding:5px 1px;border-radius:6px}
+  .area-cd > summary{padding:10px 12px;font-size:13px}
+  .area-cd-body{padding:0 10px 11px}
 }
 
 @media (max-width:900px) and (max-height:780px){
