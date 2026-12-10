@@ -140,6 +140,11 @@ em{font-style:normal}
   width:7px;height:7px;border-radius:50%;
   background:linear-gradient(135deg,var(--warm),var(--cool));
   box-shadow:0 0 0 4px rgba(255,255,255,.05);
+  flex:0 0 auto;
+}
+.eyebrow .eyebrow-note{
+  font-weight:600;font-size:12px;color:var(--text-mute);opacity:.85;
+  padding-left:10px;margin-left:3px;border-left:1px solid var(--line);
 }
 .hero h1{font-size:clamp(30px,4.4vw,52px);font-weight:900;letter-spacing:-.035em}
 .hero h1 em{
@@ -408,6 +413,9 @@ em{font-style:normal}
   padding:9px 15px;border-radius:999px;
   background:rgba(255,255,255,.05);border:1px solid var(--line);
 }
+.area-tags li.area-tag--warm{
+  color:#ffcf9e;background:rgba(255,122,26,.12);border-color:rgba(255,122,26,.42);
+}
 .area-card{
   margin-top:26px;padding:30px;border-radius:22px;
   background:linear-gradient(160deg,rgba(60,194,245,.1),rgba(255,255,255,.02));
@@ -535,6 +543,8 @@ em{font-style:normal}
   .hero-logo{max-width:430px;border-radius:28px}
   .hero-copy{text-align:center}
   .hero .eyebrow,.hero-trust{justify-content:center}
+  .hero .eyebrow{flex-wrap:wrap;row-gap:7px}
+  .hero .eyebrow .eyebrow-note{border-left:0;padding-left:0;margin-left:0;flex-basis:100%;text-align:center}
   .hero-actions{justify-content:center}
   .lead{margin-inline:auto}
   .stat-row{grid-template-columns:repeat(2,1fr);margin-top:44px}
