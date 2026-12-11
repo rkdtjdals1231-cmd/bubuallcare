@@ -337,6 +337,38 @@ em{font-style:normal}
 .shot figcaption strong{font-size:14.5px}
 .shot figcaption span{font-size:12.5px;color:var(--text-mute)}
 .gallery-note{margin-top:22px;font-size:12.5px;color:var(--text-mute)}
+.gallery-social{
+  margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;
+}
+.gallery-social .social-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 20px;border-radius:14px;
+  font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+  color:#fff;text-decoration:none;white-space:nowrap;
+  border:1px solid transparent;
+  transition:transform .2s var(--ease),box-shadow .25s var(--ease),background .2s var(--ease),border-color .2s var(--ease);
+}
+.gallery-social .social-btn svg{width:20px;height:20px;flex:none}
+.gallery-social .social-btn:hover{transform:translateY(-2px)}
+.gallery-social .social-btn:focus-visible{outline:2px solid var(--cool-soft);outline-offset:3px}
+.gallery-social .social-btn--yt{
+  background:linear-gradient(135deg,rgba(255,60,46,.16),rgba(200,0,12,.12));
+  border-color:rgba(255,74,61,.4);
+}
+.gallery-social .social-btn--yt svg{fill:#ff4a3d}
+.gallery-social .social-btn--yt:hover{
+  background:linear-gradient(135deg,rgba(255,60,46,.26),rgba(200,0,12,.2));
+  border-color:rgba(255,94,82,.62);box-shadow:0 16px 34px -14px rgba(255,40,30,.65);
+}
+.gallery-social .social-btn--ig{
+  background:linear-gradient(135deg,rgba(249,206,52,.14),rgba(238,42,123,.16) 50%,rgba(98,40,215,.18));
+  border-color:rgba(238,42,123,.4);
+}
+.gallery-social .social-btn--ig svg{fill:#f8609a}
+.gallery-social .social-btn--ig:hover{
+  background:linear-gradient(135deg,rgba(249,206,52,.22),rgba(238,42,123,.26) 50%,rgba(98,40,215,.28));
+  border-color:rgba(255,96,158,.62);box-shadow:0 16px 34px -14px rgba(238,42,123,.65);
+}
 
 /* ---------- Certificates ---------- */
 .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -919,6 +951,10 @@ section[id]{scroll-margin-top:86px}
   .gallery::-webkit-scrollbar{display:none}
   .gallery .shot{flex:0 0 80%;scroll-snap-align:start}
   .swipe-hint{display:block}
+
+  .gallery-social{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .gallery-social .social-btn{padding:12px 8px;gap:6px;font-size:12.6px;border-radius:12px}
+  .gallery-social .social-btn svg{width:17px;height:17px}
 
   .cert-deck{
     display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
