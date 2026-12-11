@@ -948,6 +948,6 @@ section[id]{scroll-margin-top:86px}
 
 /* 좁은 화면(360dp 이하): 안내 탭이 잘리지 않게 두 줄로 */
 @media (max-width:379px){
-  .guide-tabs{flex-wrap:wrap;overflow-x:visible;justify-content:center;gap:6px}
-  .guide-tab{font-size:12px;padding:8px 12px}
+  .guide-tabs{flex-wrap:wrap;overflow-x:visible;gap:6px}
+  .guide-tab{flex:1 1 calc(50% - 6px);text-align:center;font-size:12px;padding:8px 10px}
 }
