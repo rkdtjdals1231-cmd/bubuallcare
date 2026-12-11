@@ -945,3 +945,9 @@ section[id]{scroll-margin-top:86px}
   .area-all .area-blocks{margin:12px 10px 12px}
   .area-card{padding:22px 18px;border-radius:18px;margin-top:20px}
 }
+
+/* 좁은 화면(360dp 이하): 안내 탭이 잘리지 않게 두 줄로 */
+@media (max-width:379px){
+  .guide-tabs{flex-wrap:wrap;overflow-x:visible;justify-content:center;gap:6px}
+  .guide-tab{font-size:12px;padding:8px 12px}
+}
