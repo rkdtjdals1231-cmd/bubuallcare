@@ -817,18 +817,43 @@ section[id]{scroll-margin-top:86px}
   scrollbar-width:none;
 }
 .guide-tabs::-webkit-scrollbar{display:none}
+/* 탭 4개 = 부부홈올케어 색(오렌지·블루·틸·퍼플). 미선택도 컬러로 채워 배경에서 눈에 띄게,
+   선택된 탭은 같은 색의 밝은 그라데이션 + 흰 테두리·글로우·점 표시로 확실히 구분 */
 .guide-tab{
-  flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:700;color:var(--text-dim);
-  padding:10px 17px;border-radius:999px;cursor:pointer;white-space:nowrap;
-  background:rgba(255,255,255,.04);border:1px solid var(--line);
-  transition:color .2s,background .2s,border-color .2s;
+  --t-fill-a:#a3470f;--t-fill-b:#6d2b06;--t-line:#ff9a54;
+  --t-bright-a:#ffb85c;--t-bright-b:#ff7a1a;--t-glow:255,125,30;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;color:#fff;
+  padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  background:linear-gradient(150deg,var(--t-fill-a),var(--t-fill-b));
+  border:1.5px solid var(--t-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 6px 16px -10px rgba(var(--t-glow),.95);
+  text-shadow:0 1px 1px rgba(0,0,0,.3);
+  transition:transform .18s var(--ease),box-shadow .2s var(--ease),filter .2s var(--ease),border-color .2s;
   scroll-margin-top:90px;
 }
-.guide-tab:hover{color:#fff;border-color:rgba(255,255,255,.25)}
-.guide-tab.is-active{
-  color:#08131f;border-color:transparent;
-  background:linear-gradient(120deg,var(--warm-soft),#ffd6ae);
+.guide-tab::before{
+  content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.5);
+  transition:background .2s,box-shadow .2s;
 }
+.guide-tab#benefit{--t-fill-a:#1d63c6;--t-fill-b:#0d3a7d;--t-line:#7cbbff;
+  --t-bright-a:#8ec8ff;--t-bright-b:#3f8bff;--t-glow:60,150,255}
+.guide-tab#price{--t-fill-a:#0c7c6d;--t-fill-b:#064b3e;--t-line:#57e6c8;
+  --t-bright-a:#6fefd2;--t-bright-b:#14b79b;--t-glow:30,215,175}
+.guide-tab#check{--t-fill-a:#6544cf;--t-fill-b:#382176;--t-line:#c0aaff;
+  --t-bright-a:#c9b6ff;--t-bright-b:#8a6bff;--t-glow:150,120,255}
+.guide-tab:hover{filter:brightness(1.14);border-color:#fff;transform:translateY(-1px)}
+.guide-tab:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.guide-tab.is-active{
+  color:#07131f;
+  background:linear-gradient(150deg,var(--t-bright-a),var(--t-bright-b));
+  border-color:#fff;
+  box-shadow:0 0 0 2px rgba(255,255,255,.22),0 12px 26px -8px rgba(var(--t-glow),.95),inset 0 1px 0 rgba(255,255,255,.6);
+  text-shadow:none;
+  transform:translateY(-1px);
+}
+.guide-tab.is-active::before{background:#07131f;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
 .guide-panel{display:none}
 .guide-panel.is-active{display:block;animation:guideIn .35s var(--ease) both}
 @keyframes guideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -895,7 +920,7 @@ section[id]{scroll-margin-top:86px}
   .hero{padding-top:18px}
   .stat-row{margin-top:36px}
 
-  .guide-tabs{justify-content:flex-start;gap:5px;padding:2px 0 8px}
+  .guide-tabs{justify-content:center;gap:5px;padding:2px 0 8px}
   .guide-tab{font-size:12.2px;padding:9px 11px;letter-spacing:-.01em}
   .guide-copy{margin-bottom:16px;text-align:left}
   .guide-copy p{font-size:13.6px}
@@ -946,8 +971,8 @@ section[id]{scroll-margin-top:86px}
   .area-card{padding:22px 18px;border-radius:18px;margin-top:20px}
 }
 
-/* 좁은 화면(360dp 이하): 안내 탭이 잘리지 않게 두 줄로 */
-@media (max-width:379px){
-  .guide-tabs{flex-wrap:wrap;overflow-x:visible;gap:6px}
-  .guide-tab{flex:1 1 calc(50% - 6px);text-align:center;font-size:12px;padding:8px 10px}
+/* 좁은 화면(휴대폰 480dp 이하): 컬러 탭이 잘리거나 밀리지 않게 2x2 두 줄 배치 */
+@media (max-width:480px){
+  .guide-tabs{flex-wrap:wrap;overflow-x:visible;justify-content:center;gap:7px}
+  .guide-tab{flex:1 1 calc(50% - 7px);min-height:42px;text-align:center;font-size:12.4px;padding:9px 8px;gap:6px}
 }
