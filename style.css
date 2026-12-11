@@ -299,46 +299,6 @@ em{font-style:normal}
   width:11px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);
   transform:rotate(-45deg);border-radius:1px;
 }
-.extra-service{
-  margin-top:26px;padding:22px 26px;border-radius:18px;
-  border:1px dashed rgba(255,255,255,.16);
-  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
-}
-.extra-service h3{font-size:14.5px;color:var(--text-dim);white-space:nowrap}
-.tag-row{display:flex;flex-wrap:wrap;gap:8px}
-.tag-row li{
-  font-size:13px;font-weight:600;color:#cfe0ef;
-  padding:7px 13px;border-radius:999px;
-  background:rgba(255,255,255,.06);border:1px solid var(--line);
-}
-
-/* ---------- Brands ---------- */
-.brand-block{margin-bottom:34px}
-.brand-label{
-  font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--text-mute);
-  margin-bottom:14px;
-}
-.brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.brand-grid--three{grid-template-columns:repeat(3,1fr)}
-.brand-badge{
-  border-radius:16px;padding:20px 18px;
-  background:#f7f9fc;
-  border:1px solid rgba(255,255,255,.5);
-  display:flex;flex-direction:column;gap:5px;
-  transition:transform .25s var(--ease),box-shadow .25s;
-}
-.brand-badge:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.brand-badge span{font-size:19px;font-weight:900;letter-spacing:-.04em;line-height:1.2}
-.brand-badge small{font-size:11.5px;color:#6b7c90;font-weight:600}
-.brand-badge--navien span{color:#123f8f}
-.brand-badge--kiturami span{color:#00854a}
-.brand-badge--rinnai span{color:#e60012}
-.brand-badge--daesung span{color:#c8102e}
-.brand-badge--samsung span{color:#1428a0}
-.brand-badge--lg span{color:#a50034}
-.brand-badge--carrier span{color:#0b4ea2}
-.brand-note{margin-top:6px;font-size:12px;color:var(--text-mute)}
-
 /* ---------- Poster sections ---------- */
 .poster{margin:0 auto;max-width:740px}
 .poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1080px;margin-inline:auto}
@@ -608,7 +568,6 @@ em{font-style:normal}
 @media (max-width:1080px){
   .hero-grid{gap:38px}
   .grid-4{grid-template-columns:repeat(2,1fr)}
-  .brand-grid{grid-template-columns:repeat(4,1fr)}
   .cert-grid{grid-template-columns:repeat(3,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
@@ -647,7 +606,6 @@ em{font-style:normal}
   .store-photo{order:2;max-width:470px}
   .area-content{order:1}
   .gallery{grid-template-columns:repeat(2,1fr)}
-  .brand-grid,.brand-grid--three{grid-template-columns:repeat(2,1fr)}
   .cert-grid{grid-template-columns:repeat(2,1fr)}
   .poster-grid{grid-template-columns:1fr;gap:22px}
   .poster{max-width:560px}
@@ -676,7 +634,6 @@ em{font-style:normal}
   .include-grid{grid-template-columns:repeat(2,1fr)}
   .gallery{grid-template-columns:1fr}
   .cert-grid{grid-template-columns:1fr}
-  .brand-badge span{font-size:17px}
   .poster .poster-btn{border-radius:20px}
   .footer-brand img{width:150px}
   .area-block{padding:16px 14px 18px;border-radius:16px}
