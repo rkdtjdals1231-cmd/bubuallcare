@@ -417,6 +417,28 @@ em{font-style:normal}
   font-size:15px;font-weight:800;color:#fff;margin:0 0 12px;
 }
 .area-block-title small{font-size:12px;font-weight:600;color:var(--cool-soft)}
+/* 다산동 반경 20km 집중 출동 권역 */
+.area-focus{
+  margin-top:26px;padding:24px 22px;border-radius:22px;
+  background:linear-gradient(150deg,rgba(60,194,245,.16),rgba(255,255,255,.03) 62%);
+  border:1px solid rgba(60,194,245,.34);
+  box-shadow:0 20px 44px -30px rgba(60,194,245,.6);
+}
+.area-focus-title{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;
+  margin:0 0 10px;font-size:17px;font-weight:900;color:#fff;
+}
+.area-focus-title small{font-size:11.5px;font-weight:700;color:var(--cool-soft)}
+.area-focus-desc{margin:0 0 16px;font-size:13px;line-height:1.8;color:var(--text-dim)}
+.area-focus-desc strong{color:#fff;font-weight:800}
+.area-focus-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px}
+.area-focus-item{
+  display:grid;grid-template-columns:minmax(52px,max-content) 1fr;gap:3px 10px;align-items:start;
+  padding:10px 12px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+}
+.area-focus-item strong{font-size:11.5px;font-weight:800;line-height:1.65;color:var(--cool-soft);white-space:nowrap}
+.area-focus-item span{font-size:12px;font-weight:600;line-height:1.6;color:#cfdded}
 /* 구·시·군별 읍·면·동 목록 (접기/펼치기) */
 .area-details{display:grid;gap:8px;margin-top:2px}
 .area-cd{
@@ -635,6 +657,9 @@ em{font-style:normal}
   .poster .poster-btn{border-radius:20px}
   .footer-brand img{width:150px}
   .area-block{padding:16px 14px 18px;border-radius:16px}
+  .area-focus{padding:18px 15px;border-radius:18px}
+  .area-focus-grid{grid-template-columns:1fr}
+  .area-focus-desc{font-size:12.5px}
   .area-dong-list{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:3px}
   .area-dong-list li{font-size:11px;padding:5px 1px;border-radius:6px}
   .area-cd > summary{padding:10px 12px;font-size:13px}
