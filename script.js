@@ -80,6 +80,62 @@
     revealTargets.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- 설치 안내 탭 포스터 ---------- */
+  var guide = document.getElementById('guide');
+  if (guide) {
+    var gTabs = Array.prototype.slice.call(guide.querySelectorAll('.guide-tab'));
+    var gPanels = Array.prototype.slice.call(guide.querySelectorAll('.guide-panel'));
+
+    function gActivate(tab) {
+      if (!tab) return;
+      var target = tab.getAttribute('data-panel');
+      gTabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+      });
+      gPanels.forEach(function (p) {
+        var on = p.id === target;
+        p.classList.toggle('is-active', on);
+        if (on) {
+          Array.prototype.forEach.call(p.querySelectorAll('.reveal'), function (el) {
+            el.classList.add('is-in');
+          });
+        }
+      });
+    }
+
+    guide.classList.add('is-ready');
+
+    gTabs.forEach(function (tab, i) {
+      tab.setAttribute('tabindex', tab.classList.contains('is-active') ? '0' : '-1');
+      tab.addEventListener('click', function () { gActivate(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = gTabs[(i + 1) % gTabs.length];
+        else if (e.key === 'ArrowLeft') next = gTabs[(i - 1 + gTabs.length) % gTabs.length];
+        else if (e.key === 'Home') next = gTabs[0];
+        else if (e.key === 'End') next = gTabs[gTabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          next.focus();
+          gActivate(next);
+        }
+      });
+    });
+
+    function gFromHash() {
+      var h = (location.hash || '').replace('#', '');
+      if (!h) return;
+      for (var i = 0; i < gTabs.length; i++) {
+        if (gTabs[i].id === h) { gActivate(gTabs[i]); return; }
+      }
+    }
+    window.addEventListener('hashchange', gFromHash);
+    gFromHash();
+  }
+
   /* ---------- 시공후기 (온라인 플랫폼 후기) ---------- */
   var rvGrid = document.getElementById('rvGrid');
   var rvMoreBtn = document.getElementById('rvMore');
@@ -87,7 +143,7 @@
   var rvTabs = Array.prototype.slice.call(document.querySelectorAll('.rv-tab'));
 
   if (rvGrid) {
-    var RV_STEP = 9;
+    var RV_STEP = window.matchMedia('(max-width: 560px)').matches ? 4 : 9;
     var rvRoot = [];
     var rvList = [];
     var rvFilter = 'all';
@@ -223,7 +279,7 @@
       }
     });
 
-    fetch('reviews_data.json?v=20261210-3', { cache: 'no-cache' })
+    fetch('reviews_data.json?v=20261211-5', { cache: 'no-cache' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
