@@ -132,6 +132,51 @@
     else if (e.key === 'ArrowRight') { e.preventDefault(); lbStep(1); }
   });
 
+  /* ---------- 시공 사례 더보기 (PC: 처음 6장 → 12장씩 펼치기) ---------- */
+  var casesGallery = document.getElementById('casesGallery');
+  var casesMore = document.getElementById('casesMore');
+  if (casesGallery && casesMore) {
+    var caseShots = Array.prototype.slice.call(casesGallery.querySelectorAll('.shot'));
+    var caseTotal = caseShots.length;
+    var caseInitial = Math.min(parseInt(casesMore.getAttribute('data-initial'), 10) || 6, caseTotal);
+    var caseStep = parseInt(casesMore.getAttribute('data-step'), 10) || 12;
+    var caseLabel = casesMore.querySelector('.gallery-more-label');
+    var caseCount = casesMore.querySelector('.gallery-more-count');
+    var caseShown = caseInitial;
+
+    function casePaint(prevShown) {
+      for (var i = 0; i < caseTotal; i++) {
+        var on = i < caseShown;
+        caseShots[i].classList.toggle('is-shown', on);
+        if (on && i >= prevShown) caseShots[i].classList.add('is-in');
+      }
+      var all = caseShown >= caseTotal;
+      if (caseLabel) caseLabel.textContent = all ? '접기' : '시공사례 더보기';
+      if (caseCount) {
+        caseCount.textContent = all
+          ? '(' + caseInitial + '개만 보기)'
+          : '(' + caseShown + ' / ' + caseTotal + ')';
+      }
+      casesMore.setAttribute('aria-expanded', caseShown > caseInitial ? 'true' : 'false');
+    }
+
+    casePaint(caseShown);
+
+    casesMore.addEventListener('click', function () {
+      var prev = caseShown;
+      if (caseShown >= caseTotal) {
+        /* 다 펼친 뒤 한 번 더 누르면 처음 6장만 남기고 접고, 갤러리 시작점으로 만든다 */
+        caseShown = caseInitial;
+        casePaint(caseTotal);
+        var top = casesGallery.getBoundingClientRect().top + window.pageYOffset - 86;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      } else {
+        caseShown = Math.min(caseShown + caseStep, caseTotal);
+        casePaint(prev);
+      }
+    });
+  }
+
   /* Reveal on scroll */
   var revealTargets = document.querySelectorAll(
     '.section-head, .card, .service-card, .poster, .shot, .cert, .area-card, .area-tags, .cert-facts, .store-photo'

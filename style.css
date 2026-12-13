@@ -337,6 +337,14 @@ em{font-style:normal}
 .shot figcaption strong{font-size:14.5px}
 .shot figcaption span{font-size:12.5px;color:var(--text-mute)}
 .gallery-note{margin-top:22px;font-size:12.5px;color:var(--text-mute)}
+
+/* ---------- 시공 사례 더보기 (PC: 처음 6장만 → 버튼으로 펼치기) ---------- */
+.gallery .shot.is-more{display:none}
+.gallery .shot.is-more.is-shown{display:block}
+.gallery-more{margin-top:26px;display:flex;justify-content:center}
+.gallery-more-btn{min-width:250px;justify-content:center;font-variant-numeric:tabular-nums}
+.gallery-more-count{margin-left:6px;font-size:13.5px;font-weight:600;color:var(--text-mute)}
+.gallery-more-btn:hover .gallery-more-count{color:var(--text-dim)}
 .gallery-social{
   margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;
 }
@@ -971,6 +979,9 @@ section[id]{scroll-margin-top:86px}
   }
   .gallery::-webkit-scrollbar{display:none}
   .gallery .shot{flex:0 0 80%;scroll-snap-align:start}
+  /* 모바일은 가로 스와이프로 69장을 다 넘기므로 '더보기' 없이 모두 보여준다 */
+  .gallery .shot.is-more{display:block}
+  .gallery-more{display:none}
   .swipe-hint{display:block}
 
   .gallery-social{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
