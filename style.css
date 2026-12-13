@@ -120,6 +120,12 @@ em{font-style:normal}
 .btn--ghost:hover{background:rgba(60,194,245,.2)}
 .btn--line{border-color:var(--line);color:var(--text-dim);background:rgba(255,255,255,.03)}
 .btn--line:hover{color:#fff;border-color:rgba(255,255,255,.28)}
+.btn--kakao{
+  background:#fee500;color:#3c1e1e;
+  box-shadow:0 14px 34px rgba(254,229,0,.22);
+}
+.btn--kakao:hover{box-shadow:0 18px 40px rgba(254,229,0,.3);background:#ffec3d}
+.btn--kakao svg{fill:#3c1e1e}
 .btn--lg{padding:16px 30px;font-size:16px}
 
 /* ---------- Hero ---------- */
@@ -359,6 +365,16 @@ em{font-style:normal}
 .gallery-social .social-btn svg{width:20px;height:20px;flex:none}
 .gallery-social .social-btn:hover{transform:translateY(-2px)}
 .gallery-social .social-btn:focus-visible{outline:2px solid var(--cool-soft);outline-offset:3px}
+.gallery-social .social-btn--kk{
+  background:linear-gradient(135deg,rgba(254,229,0,.94),rgba(240,204,0,.9));
+  border-color:rgba(254,229,0,.9);color:#3c1e1e;
+  box-shadow:0 14px 32px -16px rgba(254,229,0,.7);
+}
+.gallery-social .social-btn--kk svg{fill:#3c1e1e}
+.gallery-social .social-btn--kk:hover{
+  background:linear-gradient(135deg,#ffee5c,#ffd900);
+  border-color:#fff08a;box-shadow:0 16px 34px -14px rgba(254,229,0,.85);
+}
 .gallery-social .social-btn--yt{
   background:linear-gradient(135deg,rgba(255,60,46,.16),rgba(200,0,12,.12));
   border-color:rgba(255,74,61,.4);
@@ -587,6 +603,12 @@ em{font-style:normal}
 .mobile-bar-btn svg{width:18px;height:18px;fill:currentColor}
 .mobile-bar-btn--call{background:linear-gradient(135deg,#ff8a2e,#ff5c00);color:#fff;box-shadow:0 10px 24px rgba(255,100,0,.32)}
 .mobile-bar-btn--sms{background:rgba(60,194,245,.14);color:#cdefff;border:1px solid rgba(60,194,245,.35)}
+.mobile-bar-btn--kk{background:#fee500;color:#3c1e1e;box-shadow:0 10px 24px rgba(254,229,0,.22)}
+@media (max-width:430px){
+  .mobile-bar{gap:8px;padding-left:10px;padding-right:10px}
+  .mobile-bar-btn{font-size:13.5px;gap:6px}
+  .mobile-bar-btn svg{width:16px;height:16px}
+}
 
 /* ---------- Lightbox ---------- */
 .lightbox{
@@ -996,6 +1018,7 @@ section[id]{scroll-margin-top:86px}
   .gallery-social{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
   .gallery-social .social-btn{padding:12px 8px;gap:6px;font-size:12.6px;border-radius:12px}
   .gallery-social .social-btn svg{width:17px;height:17px}
+  .gallery-social .social-btn--kk,
   .gallery-social .social-btn--nb{grid-column:1/-1}
 
   .cert-deck{
