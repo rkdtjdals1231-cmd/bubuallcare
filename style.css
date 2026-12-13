@@ -377,6 +377,15 @@ em{font-style:normal}
   background:linear-gradient(135deg,rgba(249,206,52,.22),rgba(238,42,123,.26) 50%,rgba(98,40,215,.28));
   border-color:rgba(255,96,158,.62);box-shadow:0 16px 34px -14px rgba(238,42,123,.65);
 }
+.gallery-social .social-btn--nb{
+  background:linear-gradient(135deg,rgba(3,199,90,.16),rgba(0,150,70,.14));
+  border-color:rgba(3,199,90,.42);
+}
+.gallery-social .social-btn--nb svg{fill:#03c75a}
+.gallery-social .social-btn--nb:hover{
+  background:linear-gradient(135deg,rgba(3,199,90,.26),rgba(0,150,70,.22));
+  border-color:rgba(52,220,124,.64);box-shadow:0 16px 34px -14px rgba(3,199,90,.6);
+}
 
 /* ---------- Certificates ---------- */
 .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -987,6 +996,7 @@ section[id]{scroll-margin-top:86px}
   .gallery-social{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
   .gallery-social .social-btn{padding:12px 8px;gap:6px;font-size:12.6px;border-radius:12px}
   .gallery-social .social-btn svg{width:17px;height:17px}
+  .gallery-social .social-btn--nb{grid-column:1/-1}
 
   .cert-deck{
     display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
