@@ -31,36 +31,105 @@
   /* Lightbox */
   var lightbox = document.getElementById('lightbox');
   var lightboxImage = document.getElementById('lightboxImage');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+  var lightboxCount = document.getElementById('lightboxCount');
   var closeBtn = document.getElementById('lightboxClose');
+  var prevBtn = document.getElementById('lightboxPrev');
+  var nextBtn = document.getElementById('lightboxNext');
+  var lbItems = [];
+  var lbIndex = 0;
 
-  function openLightbox(src, alt) {
+  /* 같은 묶음(시공사례 갤러리 · 자격증 · 안내 포스터 · 후기 카드) 안에서만 좌우로 넘긴다 */
+  var LB_GROUP = '.gallery, .cert-deck, .poster-grid, .poster-pair, .rv-card';
+  function lbGroup(el) {
+    if (!el || !el.closest) return null;
+    var host = el.closest(LB_GROUP);
+    if (!host) return null;
+    var list = [];
+    Array.prototype.forEach.call(host.querySelectorAll('[data-full]'), function (b) {
+      if (b.closest('.rv-photo.is-extra')) return;
+      var img = b.querySelector('img');
+      list.push({ src: b.getAttribute('data-full'), alt: img ? img.alt : '' });
+    });
+    return list.length ? list : null;
+  }
+
+  function lbShow(i) {
+    if (!lbItems.length) return;
+    lbIndex = (i + lbItems.length) % lbItems.length;
+    var item = lbItems[lbIndex];
+    lightboxImage.src = item.src;
+    lightboxImage.alt = item.alt || '';
+    if (lightboxCaption) lightboxCaption.textContent = item.alt || '';
+    if (lightboxCount) lightboxCount.textContent = lbItems.length > 1 ? (lbIndex + 1) + ' / ' + lbItems.length : '';
+    var multi = lbItems.length > 1;
+    if (prevBtn) prevBtn.hidden = !multi;
+    if (nextBtn) nextBtn.hidden = !multi;
+  }
+
+  function openLightbox(src, alt, group) {
     if (!lightbox || !lightboxImage) return;
-    lightboxImage.src = src;
-    lightboxImage.alt = alt || '';
+    lbItems = (group && group.length) ? group.slice() : [{ src: src, alt: alt }];
+    var start = lbIndex = 0;
+    for (var i = 0; i < lbItems.length; i++) {
+      if (lbItems[i].src === src) { start = i; break; }
+    }
+    if (lbItems.length > 1 && lbItems[start].src !== src) {
+      lbItems = [{ src: src, alt: alt }];
+      start = 0;
+    }
+    lbShow(start);
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
     if (closeBtn) closeBtn.focus();
   }
+
+  function lbStep(n) {
+    if (lbItems.length < 2) return;
+    lbShow(lbIndex + n);
+  }
+
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.hidden = true;
     lightboxImage.src = '';
     document.body.style.overflow = '';
   }
+
   document.querySelectorAll('.shot-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var img = btn.querySelector('img');
-      openLightbox(btn.getAttribute('data-full'), img ? img.alt : '');
+      openLightbox(btn.getAttribute('data-full'), img ? img.alt : '', lbGroup(btn));
     });
   });
   if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+  if (prevBtn) prevBtn.addEventListener('click', function () { lbStep(-1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { lbStep(1); });
   if (lightbox) {
     lightbox.addEventListener('click', function (e) {
       if (e.target === lightbox) closeLightbox();
     });
+
+    /* 휴대폰 좌우 스와이프로 이전·다음 사진 */
+    var lbTouchX = null;
+    lightbox.addEventListener('touchstart', function (e) {
+      lbTouchX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', function (e) {
+      if (lbTouchX === null) return;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (t) {
+        var dx = t.clientX - lbTouchX;
+        if (Math.abs(dx) > 45) lbStep(dx < 0 ? 1 : -1);
+      }
+      lbTouchX = null;
+    }, { passive: true });
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox();
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); lbStep(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); lbStep(1); }
   });
 
   /* Reveal on scroll */
@@ -256,7 +325,7 @@
       var photo = el.closest('.rv-photo');
       if (photo) {
         var img = photo.querySelector('img');
-        openLightbox(photo.getAttribute('data-full'), img ? img.alt : '');
+        openLightbox(photo.getAttribute('data-full'), img ? img.alt : '', lbGroup(photo));
         return;
       }
 
