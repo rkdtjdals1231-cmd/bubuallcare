@@ -1,6 +1,20 @@
 {
  "cases": [
   {
+   "source": "downloads/naver-place-news/20261214/01_송파마천동1_비교샷.jpg",
+   "web": "images/cases/20261214-01.jpg",
+   "region": "서울 송파 마천동",
+   "work": "귀뚜라미 트윈알파 에코 L11-136HFN",
+   "date_label": "2026.12.14"
+  },
+  {
+   "source": "downloads/naver-place-news/20261214/02_송파마천동2_비교샷.jpg",
+   "web": "images/cases/20261214-02.jpg",
+   "region": "서울 송파 마천동",
+   "work": "귀뚜라미 트윈알파 에코 L11-136HFN",
+   "date_label": "2026.12.14"
+  },
+  {
    "source": "downloads/naver-place-news/20261213/01_포천_비교샷.jpg",
    "web": "images/cases/20261213-01.jpg",
    "region": "경기 포천",
