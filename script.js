@@ -413,6 +413,28 @@
       });
   }
 
+  /* 온라인 스토어 시리즈 필터 (전체 · 일반형 L11 · 콘덴싱 L20 · 콘덴싱 P10) */
+  var storeGrid = document.getElementById('storeGrid');
+  var storeTabs = Array.prototype.slice.call(document.querySelectorAll('.store-tab'));
+  if (storeGrid && storeTabs.length) {
+    var storeCards = Array.prototype.slice.call(storeGrid.querySelectorAll('.store-card'));
+    storeTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var key = tab.getAttribute('data-series') || 'all';
+        storeTabs.forEach(function (t) {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        storeCards.forEach(function (card) {
+          var show = key === 'all' || card.getAttribute('data-series') === key;
+          card.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  }
+
   /* Year */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
