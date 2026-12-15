@@ -1188,7 +1188,9 @@ section[id]{scroll-margin-top:86px}
   .store-spec li{padding-left:13px}
   .store-card-actions{padding-top:10px;gap:6px}
   .store-card-actions .btn{font-size:12px;padding:10px 6px;border-radius:11px}
-  .store-banner{padding:16px 18px;gap:12px}
+  .store-banner{padding:15px 16px;gap:10px;margin-bottom:22px}
+  .store-banner-text{gap:4px}
+  .store-banner .store-mode-desc{font-size:12.6px;line-height:1.5}
   .store-banner-side{width:100%}
   .store-banner-side .btn{flex:1;justify-content:center}
   .store-note{text-align:left}
