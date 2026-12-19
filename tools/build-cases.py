@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASES_JSON = os.path.join(ROOT, 'cases.json')
 OUT_DIR = os.path.join(ROOT, 'images', 'cases')
 INDEX = os.path.join(ROOT, 'index.html')
-VERSION = '20261217-1'
+VERSION = '20261219-1'
 MAX_W = 1200
 QUALITY = 84
 # PC 첫 화면에 보이는 장수(3열 x 2줄)와 '더보기'를 누를 때마다 더 펼치는 장수

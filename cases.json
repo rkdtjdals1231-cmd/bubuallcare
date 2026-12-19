@@ -1,6 +1,20 @@
 {
   "cases": [
     {
+      "source": "downloads/naver-place-news/20261219/01_도봉구_창동_북한산팰리스.jpg",
+      "web": "images/cases/20261219-01.jpg",
+      "region": "서울 도봉구 창동",
+      "work": "북한산팰리스 귀뚜라미 L20-18HFN",
+      "date_label": "2026.12.19"
+    },
+    {
+      "source": "downloads/naver-place-news/20261219/02_성북구_종암동_종암SK아파트.jpg",
+      "web": "images/cases/20261219-02.jpg",
+      "region": "서울 성북구 종암동",
+      "work": "종암SK아파트 린나이 RC620A-22KF",
+      "date_label": "2026.12.19"
+    },
+    {
       "source": "downloads/naver-place-news/20261217/01_성동구_금호동3가_수복빌라_비교샷.jpg",
       "web": "images/cases/20261217-01.jpg",
       "region": "서울 성동구 금호동3가",
