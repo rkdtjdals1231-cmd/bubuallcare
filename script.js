@@ -269,6 +269,14 @@
       });
     }
 
+    /* 후기 작성자명 마스킹: 첫 글자만 남기고 나머지 글자 수만큼 * (예: 대한국인 → 대***) */
+    function rvMaskName(v) {
+      var s = String(v == null ? '' : v).trim();
+      var chars = Array.from(s);
+      if (chars.length < 2) return s;
+      return chars[0] + new Array(chars.length).join('*');
+    }
+
     function rvStars(n) {
       var v = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
       return '★★★★★'.slice(0, v) + '☆☆☆☆☆'.slice(0, 5 - v);
@@ -303,7 +311,7 @@
           '<span class="rv-date">' + rvEsc(r.date) + '</span>' +
         '</div>' +
         '<div class="rv-stars" aria-label="별점 ' + rvEsc(r.rating) + '점">' + rvStars(r.rating) + '</div>' +
-        '<div class="rv-meta"><strong>' + rvEsc(r.author) + '</strong>' +
+        '<div class="rv-meta"><strong>' + rvEsc(rvMaskName(r.author)) + '</strong>' +
           (r.region ? '<span>' + rvEsc(r.region) + '</span>' : '') + '</div>' +
         '<p class="rv-body">' + rvEsc(r.body) + '</p>' +
         (long ? '<button class="rv-toggle" type="button">후기 전문 보기</button>' : '') +
@@ -393,7 +401,7 @@
       }
     });
 
-    fetch('reviews_data.json?v=20261220-1', { cache: 'no-cache' })
+    fetch('reviews_data.json?v=20261222-1', { cache: 'no-cache' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
