@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASES_JSON = os.path.join(ROOT, 'cases.json')
 OUT_DIR = os.path.join(ROOT, 'images', 'cases')
 INDEX = os.path.join(ROOT, 'index.html')
-VERSION = '20261222-1'
+VERSION = '20261223-1'
 MAX_W = 1200
 QUALITY = 84
 # PC 첫 화면에 보이는 장수(3열 x 2줄)와 '더보기'를 누를 때마다 더 펼치는 장수
@@ -84,8 +84,8 @@ def esc(s):
 
 def figure_html(c, idx):
     web = c['web']
-    alt = esc(alt_text(c['region'], c['work']))
-    label = esc(caption_work(c['work']))
+    alt = esc(c.get('alt') or alt_text(c['region'], c['work']))
+    label = esc(c.get('caption') or caption_work(c['work']))
     date = (' · ' + esc(c['date_label'])) if c.get('date_label') else ''
     # 처음 INITIAL_VISIBLE장 뒤의 카드는 DOM에 두되 숨겨 두고 '더보기'로 펼친다
     cls = 'shot is-more' if idx >= INITIAL_VISIBLE else 'shot'

@@ -1,6 +1,22 @@
 {
  "cases": [
   {
+   "source": "downloads/naver-place-news/20261223/01_남양주시_진접읍_진접현대아파트.jpg",
+   "web": "images/cases/20261223-01.jpg",
+   "region": "경기 남양주시 진접읍",
+   "work": "진접현대아파트 귀뚜라미 L11-168HFN",
+   "date_label": "2026.12.23"
+  },
+  {
+   "source": "downloads/naver-place-news/20261223/02_남양주시_다산동_힐스테이트황금산.jpg",
+   "web": "images/cases/20261223-02.jpg",
+   "region": "경기 남양주시 다산동",
+   "work": "힐스테이트황금산 귀뚜라미 L20-27HFN",
+   "date_label": "2026.12.23",
+   "alt": "경기 남양주시 다산동 힐스테이트황금산 귀뚜라미 L20-27HFN 보일러 교체 시공",
+   "caption": "힐스테이트황금산 귀뚜라미 L20-27HFN 보일러 교체 시공"
+  },
+  {
    "source": "downloads/naver-place-news/20261222/01_강동구_천호동_아트쉐르빌.jpg",
    "web": "images/cases/20261222-01.jpg",
    "region": "서울 강동구 천호동",
