@@ -1,6 +1,13 @@
 {
  "cases": [
   {
+   "source": "downloads/naver-place-news/20261224/01_서울_중랑구_묵동.jpg",
+   "web": "images/cases/20261224-01.jpg",
+   "region": "서울 중랑구 묵동",
+   "work": "린나이 콘덴싱 RC620-15KF",
+   "date_label": "2026.12.24"
+  },
+  {
    "source": "downloads/naver-place-news/20261223/01_남양주시_진접읍_진접현대아파트.jpg",
    "web": "images/cases/20261223-01.jpg",
    "region": "경기 남양주시 진접읍",
