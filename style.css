@@ -1200,3 +1200,125 @@ section[id]{scroll-margin-top:86px}
   .store-name{font-size:16px}
   .store-card-actions .btn{font-size:11.2px;letter-spacing:-.02em}
 }
+
+
+/* =========================================================
+   AI검색 보강 (2026-12-25) — 당일 설치 안내 · 온라인 가격표 · FAQ
+   ========================================================= */
+.daily-steps{list-style:none;margin:0;padding:0;counter-reset:none}
+.daily-step .daily-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:11px;
+  background:var(--warm-bg);color:var(--warm-soft);
+  border:1px solid rgba(255,122,26,.3);
+  font-size:15px;font-weight:900;line-height:1;
+}
+.daily-step h3{margin-top:14px}
+.daily-area{
+  margin-top:24px;padding:24px 26px;border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+}
+.daily-area h3{font-size:17px;font-weight:900}
+.daily-area > p{margin-top:10px;font-size:14.2px;line-height:1.75;color:var(--text-dim)}
+.daily-area > p strong{color:#dbe7f3}
+.daily-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.daily-tags li{
+  font-size:12.4px;font-weight:700;color:#cfe0ef;line-height:1.4;
+  padding:6px 11px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+}
+.daily-note{margin-top:14px;font-size:12.6px;line-height:1.7;color:var(--text-mute)}
+.daily-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.daily-cta .btn{white-space:normal;text-align:center}
+
+.ptable-wrap{margin-top:40px}
+.ptable-head{text-align:center;margin-bottom:18px}
+.ptable-head h3{font-size:clamp(19px,2.2vw,24px);font-weight:900}
+.ptable-head h3 em{color:var(--warm-soft)}
+.ptable-head p{margin-top:8px;font-size:13.4px;line-height:1.6;color:var(--text-dim)}
+.ptable-scroll{
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);border-radius:18px;
+  background:rgba(0,0,0,.18);
+}
+.ptable{width:100%;border-collapse:collapse;font-size:13.8px}
+.ptable caption{
+  caption-side:top;text-align:left;padding:14px 18px 6px;
+  font-size:12.2px;color:var(--text-mute);
+}
+.ptable th,.ptable td{padding:12px 14px;border-bottom:1px solid var(--line-soft);text-align:center;white-space:nowrap}
+.ptable thead th{
+  background:rgba(255,255,255,.05);font-size:12.4px;line-height:1.4;
+  color:var(--text-dim);font-weight:800;
+}
+.ptable tbody th{text-align:left;font-weight:800;color:#fff}
+.ptable tbody tr:last-child th,.ptable tbody tr:last-child td{border-bottom:0}
+.ptable-price{font-weight:900;color:#fff}
+.ptable-price--inc{color:#a9ffd2}
+.ptable-sub{margin-top:18px;text-align:center;font-size:13px;font-weight:800;color:#dbe7f3}
+.ptable-include{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;
+}
+.ptable-include li{
+  position:relative;font-size:12.6px;color:var(--text-dim);line-height:1.4;
+  padding:6px 12px 6px 26px;border-radius:999px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+}
+.ptable-include li::before{
+  content:"✓";position:absolute;left:11px;top:6px;font-weight:900;color:#3ee79b;font-size:12px;
+}
+.ptable-legend{margin-top:14px;font-size:12.4px;line-height:1.7;color:var(--text-mute);text-align:center}
+.ptable-legend a{color:var(--cool-soft);font-weight:800}
+
+.faq-list{display:flex;flex-direction:column;gap:12px;max-width:920px;margin-inline:auto}
+.faq-item{
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  transition:border-color .2s;
+}
+.faq-item[open]{border-color:rgba(255,122,26,.32)}
+.faq-item summary{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:18px 20px;cursor:pointer;list-style:none;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";margin-left:auto;flex-shrink:0;
+  font-size:21px;font-weight:600;line-height:1.2;color:var(--text-mute);
+}
+.faq-item[open] summary::after{content:"−";color:var(--warm-soft)}
+.faq-q{
+  flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;margin-top:1px;border-radius:8px;
+  background:var(--warm-bg);color:var(--warm-soft);
+  border:1px solid rgba(255,122,26,.3);
+  font-size:13px;font-weight:900;line-height:1;
+}
+.faq-q-text{font-size:15.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;color:#fff}
+.faq-a{padding:0 20px 20px 58px}
+.faq-a p{font-size:14px;line-height:1.78;color:var(--text-dim)}
+.faq-item summary:focus-visible{outline:2px solid var(--warm);outline-offset:-2px}
+
+@media (max-width:900px){
+  .daily-steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .daily-steps{grid-template-columns:1fr;gap:12px}
+  .daily-area{padding:18px 16px;border-radius:18px}
+  .daily-area > p{font-size:13.2px}
+  .daily-tags li{font-size:11.6px;padding:5px 9px}
+  .daily-cta .btn{width:100%}
+  .ptable-wrap{margin-top:30px}
+  .ptable{font-size:11.4px}
+  .ptable th,.ptable td{padding:8px 4px}
+  .ptable tbody th{white-space:normal;line-height:1.35}
+  .ptable thead th{font-size:10.2px;white-space:normal;line-height:1.3}
+  .ptable caption{padding:12px 12px 4px;font-size:11px;white-space:normal;line-height:1.5}
+  .ptable-include li{font-size:11.6px;padding:5px 10px 5px 23px}
+  .ptable-include li::before{left:9px;top:5px}
+  .faq-item summary{padding:15px 14px;gap:10px}
+  .faq-q-text{font-size:14px}
+  .faq-a{padding:0 14px 16px 14px}
+  .faq-a p{font-size:13.2px}
+}
