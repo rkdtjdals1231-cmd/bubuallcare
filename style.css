@@ -1330,3 +1330,33 @@ section[id]{scroll-margin-top:86px}
   .faq-a{padding:0 14px 16px 14px}
   .faq-a p{font-size:13.2px}
 }
+
+/* ---------- 시공사례 아카이브 링크 (2026-12-27) ---------- */
+.gallery-archive{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.gallery-archive a{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;
+  font-size:14px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,rgba(255,122,26,.2),rgba(60,194,245,.16));
+  border:1px solid rgba(255,255,255,.18);
+  transition:transform .2s var(--ease),border-color .2s,background .2s;
+}
+.gallery-archive a:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.36)}
+.gallery-archive a::after{content:"→";font-weight:700}
+.daily-archive{margin-top:18px;font-size:14px}
+.daily-archive a{color:var(--cool-soft);font-weight:700}
+.daily-archive a:hover{text-decoration:underline}
+.area-archive{margin-top:16px}
+.area-archive-title{font-size:12.5px;font-weight:800;color:var(--text-mute);margin-bottom:8px}
+.area-archive-links{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.area-archive-links a{
+  display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  font-size:12.5px;font-weight:700;color:var(--text-dim);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.area-archive-links a:hover{background:rgba(255,122,26,.14);border-color:rgba(255,122,26,.4);color:#fff}
+.area-archive-links a span{font-size:11px;font-weight:800;color:var(--warm-soft)}
+@media (max-width:560px){
+  .gallery-archive a{width:100%;justify-content:space-between;font-size:13px;padding:11px 15px}
+  .area-archive-links a{padding:6px 10px;font-size:12px}
+}
