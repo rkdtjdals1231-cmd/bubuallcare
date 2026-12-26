@@ -320,3 +320,6 @@
   .case-body p{font-size:14.5px}
   .page-cta .btn{font-size:12.8px;padding:12px 8px}
 }
+
+/* FAQ·카드 뒤 섹션 제목 간격 */
+.faq-list + .block-head,.case-grid + .block-head,.empty-box + .block-head{margin-top:52px}
