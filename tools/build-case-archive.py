@@ -421,6 +421,9 @@ def load_cases():
         if not dirname:
             raise SystemExit(f'원고 폴더 없음: {num}')
         post = parse_post(dirname)
+        # 원고 맨 앞에 붙은 브랜드 배너(_브랜드.jpg)는 시공 사진이 아니므로 본 사례 페이지에서는 뺀다
+        post['items'] = [it for it in post['items']
+                         if not (it[0] == 'img' and '브랜드' in os.path.basename(it[1]))]
         paras = prose_paragraphs(post['items'])
         first_para = paras[0] if paras else post['title']
         brand = detect_brand(post['title'] + ' ' + first_para)
@@ -460,6 +463,12 @@ def build_images(cases):
             dest = os.path.join(out_dir, f'{i:02d}.jpg')
             w, h = optimize_image(src, dest)
             dims[(c['slug'], i)] = (w, h)
+        # 번호가 바뀌며 남은 예전 파일 정리
+        keep = {f'{i:02d}.jpg' for i in range(1, len(c['photos']) + 1)}
+        if os.path.isdir(out_dir):
+            for fn in os.listdir(out_dir):
+                if fn not in keep:
+                    os.remove(os.path.join(out_dir, fn))
     # 소개 페이지 대표 이미지 (000_첫인사 브랜드 헤더)
     about_src = os.path.join(POSTS_DIR, '000_첫인사_부부홈올케어', '사진', '01-브랜드-헤더.png')
     about_dest = os.path.join(STORIES_DIR, 'about', 'brand-header.jpg')
@@ -963,7 +972,7 @@ def build_cases_index(cases, dims):
   <div class="block-head block-head--row">
     <div>
       <h2>{esc(a['short'])} 보일러 교체 시공사례 <em>{len(grp)}곳</em></h2>
-      <p>{esc(shorten(a['blurb'], 110))}</p>
+      <p>{esc(a['blurb'])}</p>
     </div>
     <a class="block-more" href="/area/{a['slug']}/">{esc(a['short'])} 지역 허브 <span aria-hidden="true">→</span></a>
   </div>
