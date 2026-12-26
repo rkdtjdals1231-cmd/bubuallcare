@@ -323,3 +323,16 @@
 
 /* FAQ·카드 뒤 섹션 제목 간격 */
 .faq-list + .block-head,.case-grid + .block-head,.empty-box + .block-head{margin-top:52px}
+
+/* ---------- 2026-12-27: 건수 표기 제거·26개 지역 허브 보강 ---------- */
+.area-card2-cta{
+  display:inline-flex;align-items:center;gap:5px;margin-top:11px;
+  font-size:12px;font-weight:800;color:var(--cool-soft);letter-spacing:-.01em;
+}
+.area-card2-cta span{font-size:12px}
+.area-card2:hover .area-card2-cta{color:#fff}
+.area-card2-media--empty .area-card2-empty{text-align:center;line-height:1.5;font-size:13.5px;color:#dbe7f3}
+.area-link-grid a::after{content:"→";font-size:12px;color:var(--warm-soft);font-weight:800;flex:none}
+.block-head--gap{margin-top:52px}
+.empty-box + .block-head{margin-top:52px}
+.area-chips a::after{content:""}

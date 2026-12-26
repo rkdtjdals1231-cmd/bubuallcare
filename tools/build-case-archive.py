@@ -33,7 +33,7 @@ ROOT = os.path.dirname(TOOLS)  # bubuallcare 저장소
 sys.path.insert(0, TOOLS)
 
 from case_archive_data import (  # noqa: E402
-    AREAS, OTHER_AREAS, CASES, WORK_OVERRIDES,
+    AREAS, OTHER_AREAS, CASES, WORK_OVERRIDES, REPRESENTATIVE_CASES,
     SITE, STYLE_VERSION, CASES_CSS_VERSION, SCRIPT_VERSION, BUILD_DATE,
     PHONE, PHONE_TEL, KAKAO,
 )
@@ -680,6 +680,7 @@ def build_case_page(c, dims, cases):
             'description': c['excerpt'],
             'inLanguage': 'ko',
             'image': [f'{SITE}/images/case-stories/{slug}/{i:02d}.jpg' for i in range(1, len(c['photos']) + 1)],
+            'datePublished': BUILD_DATE,
             'dateModified': BUILD_DATE,
             'author': {'@type': 'Organization', '@id': BIZ_ID, 'name': '부부홈올케어', 'url': SITE + '/'},
             'publisher': {
@@ -772,11 +773,14 @@ def build_area_page(area, area_cases, dims, all_cases):
     canonical = f'{SITE}/area/{slug}/'
     n = len(area_cases)
     short = area['short']
-    title = f"{area['hub_title']} | 부부홈올케어" if n == 0 else f"{area['hub_title']} {n}곳 | 부부홈올케어"
-    desc = (f"{area['name']} 보일러 교체 시공사례 {n}곳을 사진과 함께 정리했습니다. "
-            "대표부부 100% 직접 시공, 오전 상담 시 당일 설치 우선 출동, 도시가스 시공 신고 대행. "
-            f"상담 {PHONE}.") if n else (
-            f"{area['name']} 보일러 교체·당일 설치 출동 안내. 대표부부 100% 직접 시공, 도시가스 시공 신고 대행. 상담 {PHONE}.")
+    title = f"{area['hub_title']} | 부부홈올케어"
+    if n:
+        desc = (f"{area['name']} 보일러 교체 시공사례를 사진과 함께 정리했습니다. "
+                "대표부부 100% 직접 시공, 오전 상담 시 당일 설치 우선 출동, 도시가스 시공 신고 대행. "
+                f"상담 {PHONE}.")
+    else:
+        desc = (f"{area['name']} 보일러 교체·당일 설치 출동 안내. 대표부부 100% 직접 시공, "
+                f"도시가스 시공 신고 대행. 상담 {PHONE}.")
     og = SITE + (f"/images/case-stories/{area_cases[0]['slug']}/01.jpg" if area_cases else '/images/case-stories/about/brand-header.jpg')
     ogw, ogh = dims[(area_cases[0]['slug'], 1)] if area_cases else dims[('about', 1)]
 
@@ -796,38 +800,55 @@ def build_area_page(area, area_cases, dims, all_cases):
     for c in area_cases:
         if c['brand']:
             brand_count[c['brand']] = brand_count.get(c['brand'], 0) + 1
-    brand_phrase = ' · '.join(f'{b} {k}건' for b, k in sorted(brand_count.items(), key=lambda kv: -kv[1]))
+    brand_phrase = ' · '.join(b for b, _ in sorted(brand_count.items(), key=lambda kv: (-kv[1], kv[0])))
 
-    stats = [f'<li><strong>{n}</strong><span>시공사례</span></li>']
-    if hoods_with_cases:
-        stats.append(f'<li><strong>{len(hoods_with_cases)}</strong><span>동네</span></li>')
-    stats.append('<li><strong>100%</strong><span>대표부부 직접 시공</span></li>')
-    stats.append('<li><strong>08~24시</strong><span>상담 시간</span></li>')
+    stats = ['<li><strong>당일 설치</strong><span>오전 상담 시 우선 출동</span></li>',
+             '<li><strong>100%</strong><span>대표부부 직접 시공</span></li>',
+             '<li><strong>08~24시</strong><span>상담 시간</span></li>',
+             '<li><strong>도시가스</strong><span>시공 신고 대행</span></li>']
 
     hood_tags = ''.join(f'<li>{esc(h)}</li>' for h in area['hoods'])
 
     if area_cases:
         cards = '\n'.join(case_card(c, dims) for c in area_cases)
-        cases_block = f'<div class="case-grid">\n{cards}\n</div>'
-        summary_line = (f"{esc(area['name'])}에서 대표부부가 직접 시공한 현장 <strong>{n}곳</strong>입니다. "
+        summary_line = (f"{esc(area['name'])}에서 대표부부가 직접 시공한 현장입니다. "
                         + (f"시공 지역: {esc(', '.join(hoods_with_cases))}. " if hoods_with_cases else '')
                         + (f"시공 보일러: {esc(brand_phrase)}." if brand_phrase else ''))
+        cases_section = f'''<div class="block-head">
+      <h2>{esc(short)} 보일러 교체 시공사례</h2>
+      <p>{summary_line}</p>
+    </div>
+    <div class="case-grid">
+{cards}
+    </div>'''
     else:
-        cases_block = f'''<div class="empty-box">
-  <h3>{esc(short)} 상세 시공사례는 준비 중입니다</h3>
-  <p>{esc(area['name'])} 출장·상담은 지금도 가능합니다. 아직 이 지역의 개별 시공사례 페이지가 등록되기 전이라, 가까운 지역의 시공사례를 먼저 볼 수 있게 연결해 두었습니다. 아래 지역 허브와 전체 시공사례를 참고해 주세요.</p>
-  <div class="empty-actions">
-    <a class="btn btn--primary" href="tel:{PHONE}">{esc(short)} 보일러 상담 {PHONE}</a>
-    <a class="btn btn--kakao" href="{KAKAO}" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
-    <a class="btn btn--line" href="/cases/">전체 시공사례 보기</a>
-  </div>
-</div>'''
-        summary_line = f"{esc(area['name'])} 보일러 교체·설치 출장 안내입니다. 대표부부가 100% 직접 시공하며, 오전 상담 시 당일 설치 일정을 우선으로 잡습니다."
+        rep_cases = [x for x in (next((c for c in all_cases if c['num'] == num), None)
+                                 for num in REPRESENTATIVE_CASES.get(area['key'], [])) if x]
+        rep_cards = '\n'.join(case_card(x, dims) for x in rep_cases)
+        cases_section = f'''<div class="empty-box">
+      <h3>{esc(short)} 보일러 교체·당일 설치 출동</h3>
+      <p>{esc(area['name'])} 전 지역 출장·상담이 가능합니다. 오전에 전화·카카오톡으로 상담하시면 그날 바로 시공하는 당일 설치 일정을 우선으로 잡고, 시공 후 도시가스 신고 대행까지 진행합니다. 아래에는 가까운 지역에서 실제로 시공한 대표 사례를 모았습니다.</p>
+      <div class="empty-actions">
+        <a class="btn btn--primary" href="tel:{PHONE}">{esc(short)} 보일러 상담 {PHONE}</a>
+        <a class="btn btn--kakao" href="{KAKAO}" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
+        <a class="btn btn--line" href="/#price-table">보일러 가격표 보기</a>
+        <a class="btn btn--naver" href="{SMARTSTORE}" target="_blank" rel="noopener noreferrer">스마트스토어 가격 보기</a>
+      </div>
+    </div>'''
+        if rep_cases:
+            cases_section += f'''
+    <div class="block-head block-head--gap">
+      <h2>대표 시공 사례</h2>
+      <p>가까운 지역에서 대표부부가 직접 시공한 현장입니다. 같은 보일러·비슷한 주거 형태의 사례를 참고해 보세요.</p>
+    </div>
+    <div class="case-grid">
+{rep_cards}
+    </div>'''
 
     # 인근 지역(다른 허브) 링크
     other_areas = [a for a in AREAS if a['key'] != slug]
     other_links = ''.join(
-        f'<li><a href="/area/{a["slug"]}/">{esc(a["short"])}<span>{sum(1 for c in all_cases if c["area_key"] == a["key"])}곳</span></a></li>'
+        f'<li><a href="/area/{a["slug"]}/">{esc(a["short"])}</a></li>'
         for a in other_areas)
 
     faqs = area_faqs(area, area_cases)
@@ -870,11 +891,7 @@ def build_area_page(area, area_cases, dims, all_cases):
       </div>
     </div>
 
-    <div class="block-head">
-      <h2>{esc(short)} 보일러 교체 시공사례 <em>{n}곳</em></h2>
-      <p>{summary_line}</p>
-    </div>
-    {cases_block}
+    {cases_section}
 
     <div class="block-head">
       <h2>{esc(short)} 보일러 교체 <em>자주 묻는 질문</em></h2>
@@ -889,27 +906,29 @@ def build_area_page(area, area_cases, dims, all_cases):
 </section>
 {cta_html(f"{area['name']} 보일러 교체·설치 상담은 전화 {PHONE} 또는 카카오톡으로. 보일러 사진 한 장이면 모델과 용량을 바로 확인해 드립니다.")}'''
 
+    collection = {
+        '@type': 'CollectionPage',
+        '@id': canonical + '#webpage',
+        'url': canonical,
+        'name': area['hub_title'],
+        'description': desc,
+        'inLanguage': 'ko',
+        'isPartOf': {'@id': SITE + '/#website'},
+        'about': {'@type': 'Place', 'name': area['name']},
+    }
+    if area_cases:
+        collection['mainEntity'] = {
+            '@type': 'ItemList',
+            'name': f"{short} 보일러 교체 시공사례",
+            'numberOfItems': n,
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i,
+                 'url': SITE + c['url'], 'name': c['title']}
+                for i, c in enumerate(area_cases, 1)
+            ],
+        }
     graph = [
-        {
-            '@type': 'CollectionPage',
-            '@id': canonical + '#webpage',
-            'url': canonical,
-            'name': area['hub_title'],
-            'description': desc,
-            'inLanguage': 'ko',
-            'isPartOf': {'@id': SITE + '/#website'},
-            'about': {'@type': 'Place', 'name': area['name']},
-            'mainEntity': {
-                '@type': 'ItemList',
-                'name': f"{short} 보일러 교체 시공사례",
-                'numberOfItems': n,
-                'itemListElement': [
-                    {'@type': 'ListItem', 'position': i,
-                     'url': SITE + c['url'], 'name': c['title']}
-                    for i, c in enumerate(area_cases, 1)
-                ],
-            },
-        },
+        collection,
         breadcrumb_ld(trail),
         {
             '@type': 'Service',
@@ -938,31 +957,28 @@ def build_area_page(area, area_cases, dims, all_cases):
 def build_cases_index(cases, dims):
     canonical = SITE + '/cases/'
     n = len(cases)
-    title = f'동네별 보일러 교체 시공사례 {n}곳 | 부부홈올케어'
-    desc = (f'부부홈올케어가 대표부부 직접 시공한 보일러 교체 현장 {n}곳을 동네별로 정리했습니다. '
-            '남양주·구리·의정부·하남·양주·포천과 서울 중랑·노원·도봉·강북·성북·동대문·광진·성동·강동·송파 등 '
+    title = '동네별 보일러 교체 시공사례 | 부부홈올케어'
+    desc = ('부부홈올케어가 대표부부 직접 시공한 보일러 교체 현장을 동네별로 정리했습니다. '
+            '남양주·구리·의정부·하남·양주·포천·성남·광주와 서울 중랑·노원·도봉·강북·성북·동대문·광진·성동·강동·송파·관악·영등포·서초·강남·은평·종로·용산·중구 등 '
             f'지역별 시공사례와 모델을 사진으로 확인하세요. 상담 {PHONE}.')
     keywords = ['보일러 교체 시공사례', '보일러 교체 후기', '동네별 보일러 교체', '남양주 보일러 교체', '서울 보일러 교체',
-                '구리 보일러 교체', '의정부 보일러 교체', '포천 보일러 교체', '중랑구 보일러 교체', '노원구 보일러 교체',
-                '도봉구 보일러 교체', '성북구 보일러 교체', '동대문구 보일러 교체', '광진구 보일러 교체', '성동구 보일러 교체',
-                '강동구 보일러 교체', '송파구 보일러 교체', '보일러 당일 설치', '도시가스 신고 대행']
+                '구리 보일러 교체', '의정부 보일러 교체', '포천 보일러 교체', '성남 보일러 교체', '광주 보일러 교체',
+                '중랑구 보일러 교체', '노원구 보일러 교체', '도봉구 보일러 교체', '성북구 보일러 교체', '강북구 보일러 교체',
+                '동대문구 보일러 교체', '광진구 보일러 교체', '성동구 보일러 교체', '강동구 보일러 교체', '송파구 보일러 교체',
+                '관악구 보일러 교체', '영등포구 보일러 교체', '서초구 보일러 교체', '강남구 보일러 교체', '은평구 보일러 교체',
+                '종로구 보일러 교체', '용산구 보일러 교체', '중구 보일러 교체', '하남 보일러 교체', '양주 보일러 교체',
+                '보일러 당일 설치', '도시가스 신고 대행']
     w, h = dims[('about', 1)]
 
-    # 지역별 묶음
+    # 지역별 묶음 (모든 시공 지역이 AREAS 허브와 1:1)
     hub_groups = []
     for a in AREAS:
         grp = [c for c in cases if c['area_key'] == a['key']]
         hub_groups.append((a, grp))
-    other_groups = []
-    for a in OTHER_AREAS:
-        grp = [c for c in cases if c['area_key'] == a['key']]
-        if grp:
-            other_groups.append((a, grp))
 
     chips = ''.join(
-        f'<li><a href="#area-{a["slug"]}">{esc(a["short"])}<span>{len(g)}</span></a></li>'
+        f'<li><a href="#area-{a["slug"]}">{esc(a["short"])}</a></li>'
         for a, g in hub_groups)
-    chips += f'<li><a href="#other-areas">그 외 지역<span>{sum(len(g) for _, g in other_groups)}</span></a></li>'
 
     sections = []
     for a, grp in hub_groups:
@@ -971,7 +987,7 @@ def build_cases_index(cases, dims):
             sections.append(f'''<section class="area-group" id="area-{a['slug']}">
   <div class="block-head block-head--row">
     <div>
-      <h2>{esc(a['short'])} 보일러 교체 시공사례 <em>{len(grp)}곳</em></h2>
+      <h2>{esc(a['short'])} 보일러 교체 시공사례</h2>
       <p>{esc(a['blurb'])}</p>
     </div>
     <a class="block-more" href="/area/{a['slug']}/">{esc(a['short'])} 지역 허브 <span aria-hidden="true">→</span></a>
@@ -984,29 +1000,11 @@ def build_cases_index(cases, dims):
             sections.append(f'''<section class="area-group area-group--empty" id="area-{a['slug']}">
   <div class="block-head block-head--row">
     <div>
-      <h2>{esc(a['short'])} 보일러 교체 <em>준비 중</em></h2>
-      <p>{esc(a['name'])} 출장·상담은 가능합니다. 상세 시공사례 페이지는 준비 중이며, 지역 허브에서 출장 지역과 안내를 확인하실 수 있습니다.</p>
+      <h2>{esc(a['short'])} 보일러 교체 <em>당일설치 출동</em></h2>
+      <p>{esc(a['name'])} 전 지역 출장·상담이 가능합니다. 지역 허브에서 출장 지역과 대표 시공 사례, 가격표를 확인하실 수 있습니다.</p>
     </div>
     <a class="block-more" href="/area/{a['slug']}/">{esc(a['short'])} 지역 허브 <span aria-hidden="true">→</span></a>
   </div>
-</section>''')
-
-    other_html = '\n'.join(
-        f'''  <div class="other-area">
-    <h3>{esc(a['name'])} <span>{len(grp)}곳</span></h3>
-    <div class="case-grid">
-{chr(10).join(case_card(c, dims) for c in grp)}
-    </div>
-  </div>''' for a, grp in other_groups)
-
-    sections.append(f'''<section class="area-group" id="other-areas">
-  <div class="block-head block-head--row">
-    <div>
-      <h2>그 외 서울·경기 시공사례 <em>{sum(len(g) for _, g in other_groups)}곳</em></h2>
-      <p>은평구·관악구·용산구·종로구·서초구·강남구·영등포구·경기 광주시 등에서 시공한 보일러 교체 현장입니다.</p>
-    </div>
-  </div>
-{other_html}
 </section>''')
 
     trail = [('홈', '/'), ('시공사례', None)]
@@ -1014,14 +1012,14 @@ def build_cases_index(cases, dims):
 <section class="area-hero">
   <div class="container">
     <p class="eyebrow"><span class="dot"></span> 시공사례 아카이브</p>
-    <h1>동네별 보일러 교체 <em>시공사례 {n}곳</em></h1>
+    <h1>동네별 보일러 교체 <em>시공사례</em></h1>
     <p class="page-lead">부부홈올케어 대표부부가 하청 없이 100% 직접 시공한 보일러 교체 현장을 동네별로 정리했습니다.
     설치 전 점검부터 시공, 배관·연도 마감, 시운전까지 현장마다 사진과 함께 확인하실 수 있습니다.</p>
     <ul class="area-stats">
-      <li><strong>{n}</strong><span>시공사례</span></li>
-      <li><strong>16</strong><span>지역 허브</span></li>
+      <li><strong>당일 설치</strong><span>오전 상담 시 우선 출동</span></li>
       <li><strong>100%</strong><span>대표부부 직접 시공</span></li>
       <li><strong>08~24시</strong><span>상담 시간</span></li>
+      <li><strong>도시가스</strong><span>시공 신고 대행</span></li>
     </ul>
     <div class="page-cta">
       <a class="btn btn--primary btn--lg" href="tel:{PHONE}">보일러 상담 {PHONE}</a>
@@ -1048,7 +1046,7 @@ def build_cases_index(cases, dims):
             '@type': 'CollectionPage',
             '@id': SITE + '/cases/#archive',
             'url': canonical,
-            'name': f'동네별 보일러 교체 시공사례 {n}곳',
+            'name': '동네별 보일러 교체 시공사례',
             'description': desc,
             'inLanguage': 'ko',
             'isPartOf': {'@id': SITE + '/#website'},
@@ -1078,27 +1076,33 @@ def build_cases_index(cases, dims):
 # --------------------------------------------------------------------------- #
 def build_area_index(cases, dims):
     canonical = SITE + '/area/'
-    title = '지역별 보일러 교체 시공사례 | 남양주·구리·의정부·포천·서울 10개 구 | 부부홈올케어'
-    desc = ('남양주·구리·의정부·하남·양주·포천과 서울 중랑·노원·도봉·강북·성북·동대문·광진·성동·강동·송파 16개 지역별 '
-            f'보일러 교체 시공사례와 출장 안내를 한 곳에 모았습니다. 상담 {PHONE}.')
-    keywords = ['지역별 보일러 교체', '동네별 보일러 교체', '남양주 보일러 교체', '구리 보일러 교체', '의정부 보일러 교체',
-                '하남 보일러 교체', '양주 보일러 교체', '포천 보일러 교체', '중랑구 보일러 교체', '노원구 보일러 교체',
-                '도봉구 보일러 교체', '강북구 보일러 교체', '성북구 보일러 교체', '동대문구 보일러 교체', '광진구 보일러 교체',
-                '성동구 보일러 교체', '강동구 보일러 교체', '송파구 보일러 교체']
+    title = '지역별 보일러 교체 시공사례 | 남양주·구리·의정부·성남·광주·서울 17개 구 | 부부홈올케어'
+    desc = ('남양주·구리·의정부·하남·양주·포천·광주·성남과 서울 중랑·노원·도봉·성북·강북·동대문·광진·성동·강동·송파·관악·영등포·서초·강남·은평·종로·용산·중구 등 '
+            f'26개 지역별 보일러 교체 시공사례와 출장 안내를 한 곳에 모았습니다. 상담 {PHONE}.')
+    keywords = ['지역별 보일러 교체', '동네별 보일러 교체']
+    for a in AREAS:
+        keywords.append(f"{a['short']} 보일러 교체")
     w, h = dims[('about', 1)]
 
     cards = []
     for a in AREAS:
         grp = [c for c in cases if c['area_key'] == a['key']]
-        cover = (f"/images/case-stories/{grp[0]['slug']}/01.jpg" if grp
-                 else '/images/case-stories/about/brand-header.jpg')
-        cw, ch = dims[(grp[0]['slug'], 1)] if grp else (w, h)
+        if grp:
+            cover = f"/images/case-stories/{grp[0]['slug']}/01.jpg"
+            cw, ch = dims[(grp[0]['slug'], 1)]
+            media = img_tag(cover, f"{a['name']} 보일러 교체 시공사례", cw, ch)
+            cta = '당일설치 출동 · 시공사례 보기'
+        else:
+            media = f'<span class="area-card2-empty">{esc(a["short"])} 보일러<br>당일설치 출동</span>'
+            cta = '출동 지역·상담 안내 보기'
+        media_cls = 'area-card2-media' if grp else 'area-card2-media area-card2-media--empty'
         cards.append(f'''<article class="area-card2">
   <a href="/area/{a['slug']}/">
-    <div class="area-card2-media">{img_tag(cover, f"{a['name']} 보일러 교체 시공사례", cw, ch)}<span class="area-card2-count">{len(grp)}곳</span></div>
+    <div class="{media_cls}">{media}</div>
     <div class="area-card2-body">
       <h2>{esc(a['short'])} 보일러 교체</h2>
       <p>{esc(a['name'])} · {esc(', '.join(a['hoods'][:5]))}</p>
+      <span class="area-card2-cta">{cta} <span aria-hidden="true">→</span></span>
     </div>
   </a>
 </article>''')
@@ -1109,12 +1113,13 @@ def build_area_index(cases, dims):
   <div class="container">
     <p class="eyebrow"><span class="dot"></span> 지역별 시공사례</p>
     <h1>지역별 보일러 교체 <em>시공사례</em></h1>
-    <p class="page-lead">부부홈올케어가 집중 출동하는 16개 지역의 보일러 교체 시공사례와 출장 안내입니다.
+    <p class="page-lead">부부홈올케어가 출동하는 26개 지역의 보일러 교체 시공사례와 출장 안내입니다.
     지역을 선택하면 그 동네의 시공사례, 출장 지역, 당일 설치·도시가스 신고 안내, 자주 묻는 질문을 한 번에 볼 수 있습니다.</p>
     <div class="page-cta">
       <a class="btn btn--primary btn--lg" href="tel:{PHONE}">보일러 상담 {PHONE}</a>
       <a class="btn btn--kakao btn--lg" href="{KAKAO}" target="_blank" rel="noopener noreferrer">카카오톡 1:1 상담</a>
       <a class="btn btn--ghost btn--lg" href="/cases/">전체 시공사례 보기</a>
+      <a class="btn btn--ghost btn--lg" href="/#price-table">보일러 가격표 보기</a>
     </div>
   </div>
 </section>
@@ -1124,7 +1129,7 @@ def build_area_index(cases, dims):
     <div class="area-card-grid">
 {chr(10).join(cards)}
     </div>
-    <p class="info-note">위 16개 지역 외에도 서울 25개 구·경기 28개 시 전 지역 상담과 출장이 가능합니다. 일부 외곽 지역은 출장비용이 발생할 수 있습니다.</p>
+    <p class="info-note">위 26개 지역 외에도 서울 25개 구·경기 28개 시 전 지역 상담과 출장이 가능합니다. 일부 외곽 지역은 출장비용이 발생할 수 있습니다.</p>
   </div>
 </section>
 {cta_html('지역을 선택해 시공사례를 확인하시거나, 전화·카카오톡으로 바로 상담하세요.')}'''
@@ -1204,7 +1209,7 @@ def build_about_page(cases, dims):
         <li>남양주</li><li>구리</li><li>의정부</li><li>하남</li><li>양주</li><li>포천</li>
         <li>서울 중랑구</li><li>노원구</li><li>도봉구</li><li>강북구</li><li>성북구</li><li>동대문구</li><li>광진구</li><li>성동구</li><li>강동구</li><li>송파구</li>
       </ul>
-      <p><a class="inline-link" href="/area/">지역별 시공사례 허브 보기 →</a> · <a class="inline-link" href="/cases/">동네별 시공사례 {n}곳 전체 보기 →</a></p>
+      <p><a class="inline-link" href="/area/">지역별 시공사례 허브 보기 →</a> · <a class="inline-link" href="/cases/">동네별 시공사례 전체 보기 →</a></p>
 
       <h2>도시가스 시공 신고 대행 · 보증</h2>
       <p>시공 후 도시가스 시공 신고는 부부홈올케어가 대행합니다. 지역 도시가스 회사에 맞춰 시공확인서와 시공사진을 접수하고,
@@ -1239,7 +1244,7 @@ def build_about_page(cases, dims):
       <div class="side-card">
         <h2>바로가기</h2>
         <ul class="side-links">
-          <li><a href="/cases/">동네별 시공사례 {n}곳</a></li>
+          <li><a href="/cases/">동네별 시공사례 전체</a></li>
           <li><a href="/area/">지역별 시공사례 허브</a></li>
           <li><a href="/#price-table">보일러 온라인 가격표</a></li>
           <li><a href="/#store">온라인 스토어</a></li>
