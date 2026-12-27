@@ -34,6 +34,7 @@ sys.path.insert(0, TOOLS)
 
 from case_archive_data import (  # noqa: E402
     AREAS, OTHER_AREAS, CASES, WORK_OVERRIDES, REPRESENTATIVE_CASES, EXTRA_POST_DIRS, HOME_OVERRIDES,
+    TITLE_OVERRIDES,
     SITE, STYLE_VERSION, CASES_CSS_VERSION, SCRIPT_VERSION, BUILD_DATE,
     PHONE, PHONE_TEL, KAKAO,
 )
@@ -433,6 +434,8 @@ def load_cases():
         if not dirname:
             raise SystemExit(f'원고 폴더 없음: {num}')
         post = parse_post(dirname)
+        if num in TITLE_OVERRIDES:
+            post['title'] = TITLE_OVERRIDES[num]
         # 원고 맨 앞에 붙은 브랜드 배너(_브랜드.jpg)는 시공 사진이 아니므로 본 사례 페이지에서는 뺀다
         post['items'] = [it for it in post['items']
                          if not (it[0] == 'img' and '브랜드' in os.path.basename(it[1]))]

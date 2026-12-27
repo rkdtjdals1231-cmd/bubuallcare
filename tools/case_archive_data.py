@@ -50,7 +50,7 @@ AREAS = [
     dict(key='nowon', slug='nowon', region='서울', name='서울 노원구', short='노원구',
          hub_title='노원구 보일러 교체 시공사례',
          hoods=['상계동', '중계동', '하계동', '공릉동', '월계동'],
-         blurb='노원구는 상계동·중계동·하계동·공릉동·월계동 일대에서 시공했습니다. 상계동 극동 늘푸른·상계동 주택·다가구, 공릉동 아파트·원룸주택, 노원 리모델링·다가구 현장까지 아파트·빌라·다가구 사례가 다양합니다.'),
+         blurb='노원구는 상계동·중계동·하계동·공릉동·월계동 일대에서 시공했습니다. 상계동 극동 늘푸른·상계동 주택·다가구, 공릉동 아파트·원룸주택, 중계동 경동나비엔 콘덴싱 18k 현장까지 아파트·빌라·다가구 사례가 다양합니다.'),
     dict(key='dobong', slug='dobong', region='서울', name='서울 도봉구', short='도봉구',
          hub_title='도봉구 보일러 교체 시공사례',
          hoods=['창동', '방학동', '쌍문동', '도봉동'],
@@ -110,7 +110,7 @@ AREAS = [
     dict(key='jongno', slug='jongno', region='서울', name='서울 종로구', short='종로구',
          hub_title='종로구 보일러 교체 시공사례',
          hoods=['혜화동', '창신동', '숭인동', '종로', '평창동', '부암동'],
-         blurb='종로구는 혜화동·창신동·숭인동·종로 일대 출장이 가능합니다. 종로 다세대 주택에서 린나이 보일러를 교체하며 좁은 골목 동선까지 고려해 시공한 현장을 소개합니다.'),
+         blurb='종로구는 혜화동·창신동·숭인동·종로 일대 출장이 가능합니다. 혜화동 다세대 주택에서 린나이 콘덴싱 18k 보일러를 교체하며 좁은 골목 동선까지 고려해 시공한 현장을 소개합니다.'),
     dict(key='yongsan', slug='yongsan', region='서울', name='서울 용산구', short='용산구',
          hub_title='용산구 보일러 교체 시공사례',
          hoods=['이태원동', '한남동', '후암동', '효창동', '원효로동', '용산동'],
@@ -204,13 +204,12 @@ CASES = [
     ('036', 'samjeon-dong-boiler-relocation', 'songpa', '서울 송파구 삼전동', '삼전동', ''),
     ('037', 'hawangsimni-kiturami-fe', 'seongdong', '서울 성동구 하왕십리동', '하왕십리', 'FE'),
     ('038', 'bongcheon-dong-haebaragi-kiturami', 'gwanak', '서울 관악구 봉천동', '봉천동', ''),
-    ('039', 'jongno-dasedae-rinnai', 'jongno', '서울 종로구', '종로', ''),
+    ('039', 'jongno-dasedae-rinnai', 'jongno', '서울 종로구 혜화동', '혜화동', '콘덴싱 18k'),
     ('040', 'gongneung-dong-kiturami', 'nowon', '서울 노원구 공릉동', '공릉동', ''),
     ('041', 'seocho-dong-officetel-kiturami', 'seocho', '서울 서초구 서초동', '서초동', ''),
     ('042', 'jinjeop-studio-kiturami', 'namyangju', '경기 남양주시 진접읍', '진접', ''),
     ('043', 'samseong-dong-hansol-kiturami', 'gangnam', '서울 강남구 삼성동', '삼성동', ''),
     ('044', 'dasan-dong-flurium-kyungdong', 'namyangju', '경기 남양주시 다산동', '다산동', ''),
-    ('045', 'nowon-remodeling-kiturami', 'nowon', '서울 노원구', '노원구', ''),
     ('046', 'gangdong-yok-ipark-rinnai', 'gangdong', '서울 강동구 천호동', '천호동', ''),
     ('047', 'gongneung-dong-rinnai-condensing', 'nowon', '서울 노원구 공릉동', '공릉동', '콘덴싱'),
     ('048', 'junghwa-yok-kiturami', 'jungnang', '서울 중랑구 중화동', '중화동', ''),
@@ -265,4 +264,9 @@ WORK_OVERRIDES = {
     '053': '보일러·분배기 교체',
     '081': '보일러 교체·난방 분배기 정비',
     '082': '보일러 배선 정비',
+}
+
+# 원고 제목 대신 쓰는 제목 수동 지정
+TITLE_OVERRIDES = {
+    '039': '종로 혜화동 다세대 보일러 교체 | 린나이 콘덴싱 18k',
 }

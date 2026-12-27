@@ -469,12 +469,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bubuallcare.kr/cases/nowon-remodeling-kiturami/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://bubuallcare.kr/cases/gangdong-yok-ipark-rinnai/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -817,6 +811,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bubuallcare.kr/cases/jungnang-muk-dong-rinnai-condensing-18k/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bubuallcare.kr/cases/nowon-junggye-dong-kyungdong-condensing-18k/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -835,6 +835,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bubuallcare.kr/cases/namyangju-jinjeop-janghyeon-wonroom-kiturami-l11-13k/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bubuallcare.kr/cases/yangju-deokjeong-dong-kyungdong-condensing-18k/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -848,6 +854,12 @@
   </url>
   <url>
     <loc>https://bubuallcare.kr/cases/yangju-samsung-dong-kiturami-condensing-22k/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bubuallcare.kr/cases/namyangju-jinjeop-janghyeon-wonroom-kiturami-l11-13k-2/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
