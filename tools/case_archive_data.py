@@ -246,7 +246,6 @@ CASES = [
     ('079', 'nowon-daesung', 'nowon', '서울 노원구', '노원구', ''),
     ('080', 'hopyeong-dong-new-boiler', 'namyangju', '경기 남양주시 호평동', '호평동', ''),
     ('081', 'banghak-dong-new-boiler', 'dobong', '서울 도봉구 방학동', '방학동', ''),
-    ('082', 'byeollae-boiler-wiring-service', 'namyangju', '경기 남양주시 별내동', '별내동', ''),
     ('093', 'songpa-macheon-dong-twin-alpha-l11', 'songpa', '서울 송파구 마천동', '마천동', '트윈알파에코 L11-136HFN'),
     ('094', 'songpa-macheon-dong-twin-alpha-l11-2', 'songpa', '서울 송파구 마천동', '마천동', '트윈알파에코 L11-136HFN'),
     ('095', 'gangbuk-ui-dong-kiturami-l11', 'gangbuk', '서울 강북구 우이동', '우이동', '트윈알파 에코 L11'),
@@ -263,7 +262,6 @@ WORK_OVERRIDES = {
     '036': '보일러 위치 변경',
     '053': '보일러·분배기 교체',
     '081': '보일러 교체·난방 분배기 정비',
-    '082': '보일러 배선 정비',
 }
 
 # 원고 제목 대신 쓰는 제목 수동 지정
