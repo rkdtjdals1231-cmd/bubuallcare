@@ -352,7 +352,6 @@ RECORD_CASES = [
       title='동작 상도동 보일러 교체 | 귀뚜라미 일반 13k', brand='귀뚜라미', model_label='귀뚜라미 일반 13k',
       date='2026-12-04', detail=[]),
     C(n='L100', slug='gangbuk-kiturami-20k', area_key='gangbuk', work='보일러 교체', loc='서울 강북구 수유동', hood='수유동', title='강북 수유동 보일러 교체 | 귀뚜라미 일반 20k', brand='귀뚜라미', model_label='귀뚜라미 일반 20k', date='2026-12-08', detail=["후렉시블 가스 배관 교체", "연도 연장"], photos=5),
-    C(n='L101', slug='namyangju-onam-manifold-4', area_key='namyangju', work='분배기 교체', loc='경기 남양주시 오남읍', hood='오남', title='남양주 오남 4구 분배기 교체 | 난방 분배기·배관 정비', brand='', model_label='난방 분배기', date='2026-12-08', detail=["4구 분배기 교체", "배관 정비"], photos=3),
     C(n='L102', slug='seongdong-wangsimni-kiturami-13k', area_key='seongdong', work='보일러 교체', loc='서울 성동구 왕십리', hood='왕십리', title='성동 왕십리 보일러 교체 | 귀뚜라미 일반 13k', brand='귀뚜라미', model_label='귀뚜라미 일반 13k', date='2026-12-08', photos=6),
     C(n='L111', slug='namyangju-jinjeop-janghyeon-kiturami-16k', area_key='namyangju', work='보일러 교체', loc='경기 남양주시 진접읍 장현리', hood='장현리', title='남양주 진접 장현 보일러 교체 | 귀뚜라미 일반 16k', brand='귀뚜라미', model_label='귀뚜라미 일반 16k', date='2026-12-15', detail=["연도 연장", "후렉시블 가스 배관 교체"], photos=4),
     C(n='rmxpysbln', slug='seongdong-geumho-dong-supok-villa-l11', area_key='seongdong', work='보일러 교체', loc='서울 성동구 금호동3가', hood='금호동', home='빌라', title='서울 성동구 금호동3가 보일러 교체 | 귀뚜라미 L11 20H', brand='귀뚜라미', model_label='귀뚜라미 L11 20H', date='2026-12-17', detail=["일반형 FF 연도 교체", "연장관 시공"], photos=5),
