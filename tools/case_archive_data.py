@@ -209,7 +209,7 @@ CASES = [
     ('041', 'seocho-dong-officetel-kiturami', 'seocho', '서울 서초구 서초동', '서초동', ''),
     ('042', 'jinjeop-studio-kiturami', 'namyangju', '경기 남양주시 진접읍', '진접', ''),
     ('043', 'samseong-dong-hansol-kiturami', 'gangnam', '서울 강남구 삼성동', '삼성동', ''),
-    ('044', 'dasan-dong-flurium-kyungdong', 'namyangju', '경기 남양주시 다산동', '다산동', ''),
+    ('044', 'dasan-dong-flurium-kyungdong', 'namyangju', '경기 남양주시 다산동 플루리움 5단지', '다산동', '콘덴싱 33k'),
     ('046', 'gangdong-yok-ipark-rinnai', 'gangdong', '서울 강동구 천호동', '천호동', ''),
     ('047', 'gongneung-dong-rinnai-condensing', 'nowon', '서울 노원구 공릉동', '공릉동', '콘덴싱'),
     ('048', 'junghwa-yok-kiturami', 'jungnang', '서울 중랑구 중화동', '중화동', ''),
