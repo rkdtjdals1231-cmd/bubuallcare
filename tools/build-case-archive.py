@@ -50,6 +50,17 @@ SITEMAP = os.path.join(ROOT, 'sitemap.xml')
 SMARTSTORE = 'https://smartstore.naver.com/bubuallcare'
 BIZ_ID = SITE + '/#business'
 
+# GA4 (부부홈올케어 홈페이지 웹 스트림) — 모든 아카이브 페이지 <head>에 삽입
+GA_MEASUREMENT_ID = 'G-Z8N8YSX28J'
+GA_TAG = f'''<!-- Google tag (gtag.js) — GA4 부부홈올케어 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_MEASUREMENT_ID}');
+</script>'''
+
 MAX_W = 820
 QUALITY = 76
 
@@ -346,6 +357,7 @@ def page_shell(*, title, desc, canonical, keywords, og_image, og_image_w, og_ima
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+{GA_TAG}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
