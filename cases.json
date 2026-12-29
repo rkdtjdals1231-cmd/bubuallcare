@@ -1,6 +1,33 @@
 {
  "cases": [
   {
+   "source": "downloads/naver-place-news/20261228/01_경기_광주시_태전동.jpg",
+   "web": "images/cases/20261228-01.jpg",
+   "region": "경기 광주시 태전동",
+   "work": "귀뚜라미 L20-22HFN",
+   "date_label": "2026.12.28",
+   "alt": "경기 광주시 태전동 에디스빌 귀뚜라미 L20-22HFN 보일러 교체 전후 비교",
+   "caption": "태전동 에디스빌 귀뚜라미 L20-22HFN 보일러 교체"
+  },
+  {
+   "source": "downloads/naver-place-news/20261228/02_경기_성남시_중원구_중앙동.jpg",
+   "web": "images/cases/20261228-02.jpg",
+   "region": "경기 성남시 중원구 중앙동",
+   "work": "귀뚜라미 L20-33HFN",
+   "date_label": "2026.12.28",
+   "alt": "경기 성남시 중원구 중앙동 힐스테이트 1차 귀뚜라미 L20-33HFN 보일러 교체 전후 비교",
+   "caption": "중앙동 힐스테이트 1차 귀뚜라미 L20-33HFN 보일러 교체"
+  },
+  {
+   "source": "downloads/naver-place-news/20261228/03_경기_남양주시_오남읍.jpg",
+   "web": "images/cases/20261228-03.jpg",
+   "region": "경기 남양주시 오남읍",
+   "work": "귀뚜라미 L20-27HFN",
+   "date_label": "2026.12.28",
+   "alt": "경기 남양주시 오남읍 오남푸르지오 귀뚜라미 L20-27HFN 보일러 교체 전후 비교",
+   "caption": "오남읍 오남푸르지오 귀뚜라미 L20-27HFN 보일러 교체"
+  },
+  {
    "source": "downloads/naver-place-news/20261227/01_경기_남양주시_진접읍.jpg",
    "web": "images/cases/20261227-01.jpg",
    "region": "경기 남양주시 진접읍",
