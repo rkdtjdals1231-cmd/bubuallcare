@@ -239,7 +239,6 @@ def header_html(active=''):
       <a href="/#gallery">시공사진</a>
       <a href="/#reviews">시공후기</a>
       <a class="nav-store" href="/#store">온라인 스토어</a>
-      <a href="/#price-table">가격표</a>
       <a href="/#faq">FAQ</a>
       <a class="nav-call" href="tel:{PHONE}">{PHONE}</a>
     </nav>
@@ -276,7 +275,6 @@ def footer_html():
       <a href="/#store">온라인 스토어</a>
       <a href="/#gallery">시공 사진</a>
       <a href="/#reviews">시공후기</a>
-      <a href="/#price-table">가격표</a>
       <a href="/#faq">자주 묻는 질문</a>
       <a href="/#cert">자격·인증</a>
     </div>
@@ -791,7 +789,7 @@ def build_case_page(c, dims, cases):
         <div class="case-inline-cta-btns">
           <a class="btn btn--primary" href="tel:{PHONE}">전화 상담 {PHONE}</a>
           <a class="btn btn--kakao" href="{KAKAO}" target="_blank" rel="noopener noreferrer">카카오톡 1:1 상담</a>
-          <a class="btn btn--line" href="/#price-table">보일러 가격표 보기</a>
+          <a class="btn btn--line" href="/#store">온라인 스토어 가격 보기</a>
         </div>
       </div>
     </div>
@@ -852,7 +850,7 @@ def build_case_page(c, dims, cases):
                 'servicePhone': {'@type': 'ContactPoint', 'telephone': '+82-10-2115-9363', 'contactType': 'customer service', 'availableLanguage': 'ko'},
                 'serviceUrl': KAKAO,
             },
-            'url': SITE + '/#price-table',
+            'url': SITE + '/#store',
         },
     ]
 
@@ -971,7 +969,7 @@ def build_area_page(area, area_cases, dims, all_cases):
       <div class="empty-actions">
         <a class="btn btn--primary" href="tel:{PHONE}">{esc(short)} 보일러 상담 {PHONE}</a>
         <a class="btn btn--kakao" href="{KAKAO}" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
-        <a class="btn btn--line" href="/#price-table">보일러 가격표 보기</a>
+        <a class="btn btn--line" href="/#store">온라인 스토어 가격 보기</a>
         <a class="btn btn--naver" href="{SMARTSTORE}" target="_blank" rel="noopener noreferrer">스마트스토어 가격 보기</a>
       </div>
     </div>'''
@@ -1005,7 +1003,7 @@ def build_area_page(area, area_cases, dims, all_cases):
     <div class="page-cta">
       <a class="btn btn--primary btn--lg" href="tel:{PHONE}">{esc(short)} 보일러 상담 {PHONE}</a>
       <a class="btn btn--kakao btn--lg" href="{KAKAO}" target="_blank" rel="noopener noreferrer">카카오톡 1:1 상담</a>
-      <a class="btn btn--ghost btn--lg" href="/#price-table">보일러 가격표 보기</a>
+      <a class="btn btn--ghost btn--lg" href="/#store">온라인 스토어 가격 보기</a>
       <a class="btn btn--naver btn--lg" href="{SMARTSTORE}" target="_blank" rel="noopener noreferrer">스마트스토어 가격 보기</a>
     </div>
   </div>
@@ -1142,7 +1140,7 @@ def build_cases_index(cases, dims):
   <div class="block-head block-head--row">
     <div>
       <h2>{esc(a['short'])} 보일러 교체 <em>당일설치 출동</em></h2>
-      <p>{esc(a['name'])} 전 지역 출장·상담이 가능합니다. 지역 허브에서 출장 지역과 대표 시공 사례, 가격표를 확인하실 수 있습니다.</p>
+      <p>{esc(a['name'])} 전 지역 출장·상담이 가능합니다. 지역 허브에서 출장 지역과 대표 시공 사례, 온라인 스토어 가격을 확인하실 수 있습니다.</p>
     </div>
     <a class="block-more" href="/area/{a['slug']}/">{esc(a['short'])} 지역 허브 <span aria-hidden="true">→</span></a>
   </div>
@@ -1165,7 +1163,7 @@ def build_cases_index(cases, dims):
     <div class="page-cta">
       <a class="btn btn--primary btn--lg" href="tel:{PHONE}">보일러 상담 {PHONE}</a>
       <a class="btn btn--kakao btn--lg" href="{KAKAO}" target="_blank" rel="noopener noreferrer">카카오톡 1:1 상담</a>
-      <a class="btn btn--ghost btn--lg" href="/#price-table">보일러 가격표 보기</a>
+      <a class="btn btn--ghost btn--lg" href="/#store">온라인 스토어 가격 보기</a>
       <a class="btn btn--naver btn--lg" href="{SMARTSTORE}" target="_blank" rel="noopener noreferrer">스마트스토어 가격 보기</a>
     </div>
   </div>
@@ -1261,7 +1259,7 @@ def build_area_index(cases, dims):
       <a class="btn btn--primary btn--lg" href="tel:{PHONE}">보일러 상담 {PHONE}</a>
       <a class="btn btn--kakao btn--lg" href="{KAKAO}" target="_blank" rel="noopener noreferrer">카카오톡 1:1 상담</a>
       <a class="btn btn--ghost btn--lg" href="/cases/">전체 시공사례 보기</a>
-      <a class="btn btn--ghost btn--lg" href="/#price-table">보일러 가격표 보기</a>
+      <a class="btn btn--ghost btn--lg" href="/#store">온라인 스토어 가격 보기</a>
     </div>
   </div>
 </section>
@@ -1358,7 +1356,7 @@ def build_about_page(cases, dims):
       <p>시공 후 도시가스 시공 신고는 부부홈올케어가 대행합니다. 지역 도시가스 회사에 맞춰 시공확인서와 시공사진을 접수하고,
       고객님은 확인과 서명만 해 주시면 됩니다. 기본 설치에는 기존 보일러 철거·수거, 표준연통(기본 1m) 교체, 내열 실리콘 마감,
       무선 일산화탄소(CO) 경보기, 배관청소, 시운전이 포함됩니다. 3년 무상 A/S와 시공하자보증 1년을 드립니다.</p>
-      <p>보일러 가격과 모델별 온라인 판매가는 <a class="inline-link" href="/#price-table">홈페이지 가격표</a>와
+      <p>보일러 가격과 모델별 온라인 판매가는 <a class="inline-link" href="/#store">홈페이지 온라인 스토어</a>와
       <a class="inline-link" href="{SMARTSTORE}" target="_blank" rel="noopener noreferrer">스마트스토어</a>에서 확인하실 수 있습니다.</p>
 
       <h2>상담 안내</h2>
@@ -1389,7 +1387,7 @@ def build_about_page(cases, dims):
         <ul class="side-links">
           <li><a href="/cases/">동네별 시공사례 전체</a></li>
           <li><a href="/area/">지역별 시공사례 허브</a></li>
-          <li><a href="/#price-table">보일러 온라인 가격표</a></li>
+          <li><a href="/#store">보일러 온라인 스토어</a></li>
           <li><a href="/#store">온라인 스토어</a></li>
           <li><a href="/#faq">자주 묻는 질문</a></li>
         </ul>
