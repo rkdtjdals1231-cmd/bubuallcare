@@ -134,6 +134,11 @@ DETAIL_SENT = {
     '린나이 IoT 온도조절기 등록': '린나이 IoT 온도조절기를 설치하고 와이파이 연결과 앱 등록까지 확인했습니다.',
     'AI 모델 업그레이드': 'AI 기능이 들어간 콘덴싱 모델로 설치해 앱 연동까지 점검했습니다.',
     '상향식 보일러 시공': '상향식 보일러는 배기가 위로 올라가는 구조에 맞춰 연도 높이와 마감을 신경 써서 시공했습니다.',
+    '각방제어 분배기·실내 조절기 설치': '각방제어 분배기(8구)와 실내 조절기를 새로 설치해 방마다 난방을 따로 조절할 수 있게 했습니다.',
+    'NC-88T 통신변환기로 기존 각방 제어 유지': 'NC-88T 통신변환기를 설치해 기존 각방 온도조절기와 각방 제어 시스템을 그대로 사용할 수 있게 시공했습니다.',
+    '2중연도 연장·배관 보온재 재시공': '선반 아래로 길게 지나가는 2중연도를 연장 시공하고, 낡은 배관 보온재는 새것으로 다시 감았습니다.',
+    '실내 온도조절기 설치': '새 보일러에 맞는 실내 온도조절기를 설치하고 사용 방법을 안내드렸습니다.',
+    '외부 연도 마감': '외벽으로 나가는 연도 관통부와 배기구 마감까지 확인했습니다.',
 }
 
 CONTEXT_ONLY = {'원룸 보일러 교체', '4구 분배기 교체', '배관 작업', '분배기 교체'}
@@ -366,6 +371,13 @@ RECORD_CASES = [
     C(n='rmxxym0rh', slug='namyangju-dasan-hillstate-hwanggeumsan-l20', area_key='namyangju', work='보일러 교체', loc='경기 남양주시 다산동 힐스테이트황금산', hood='다산동', home='아파트', title='남양주 다산 힐스테이트황금산 보일러 교체 | 귀뚜라미 L20 콘덴싱 27H', brand='귀뚜라미', model_label='귀뚜라미 L20 콘덴싱 27H', date='2026-12-23', photos=5),
     C(n='rmy1fix0x', slug='jungnang-muk-dong-rinnai-condensing-15k', area_key='jungnang', work='보일러 교체', loc='서울 중랑구 묵동', hood='묵동', home='주택', title='중랑 묵동 보일러 교체 | 린나이 콘덴싱 15k', brand='린나이', model_label='린나이 콘덴싱 15k', date='2026-12-24', detail=["콘덴싱 연도 시공", "CO 경보기 설치 현장"], photos=6),
     C(n='rmy1fmawi', slug='uijeongbu-songsan-prugio-l20-27h', area_key='uijeongbu', work='보일러 교체', loc='경기 의정부시 송산동 송산푸르지오', hood='송산동', home='아파트', title='의정부 송산푸르지오 보일러 교체 | 귀뚜라미 L20 콘덴싱 27H', brand='귀뚜라미', model_label='귀뚜라미 L20 콘덴싱 27H', date='2026-12-26', photos=5),
+    C(n='rmxyji7hi', slug='namyangju-jinjeop-geumgok-bando-ubora-l20-22h-zonecontrol', area_key='namyangju', work='보일러 교체', loc='경기 남양주시 진접읍 금곡리 반도유보라', hood='진접', home='아파트', title='남양주 진접읍 반도유보라 보일러 교체 | 귀뚜라미 L20 콘덴싱 22H · 각방제어', brand='귀뚜라미', model_label='귀뚜라미 L20 콘덴싱 22H', date='2026-12-27', detail=["콘덴싱 연도 시공", "각방제어 분배기·실내 조절기 설치", "일산화탄소(CO) 경보기 설치"], photos=8),
+    C(n='rmy5ld0y7', slug='yeongdeungpo-singil-dong-boraeme-gyeongnam-anusville-l20-22h', area_key='yeongdeungpo', work='보일러 교체', loc='서울 영등포구 신길동 보라매 경남아너스빌', hood='신길동', home='아파트', title='영등포 신길동 보라매 경남아너스빌 보일러 교체 | 귀뚜라미 L20 콘덴싱 22H', brand='귀뚜라미', model_label='귀뚜라미 L20 콘덴싱 22H', date='2026-12-27', detail=["콘덴싱 연도·연장관 시공", "일산화탄소(CO) 경보기 설치", "외부 연도 마감"], photos=5),
+    C(n='rmy1ftavn', slug='gwangju-taejeon-dong-edisville-l20-22h', area_key='gwangju', work='보일러 교체', loc='경기 광주시 태전동 에디스빌', hood='태전동', home='', title='광주 태전동 에디스빌 보일러 교체 | 귀뚜라미 L20 콘덴싱 22H · 2중연도 연장', brand='귀뚜라미', model_label='귀뚜라미 L20 콘덴싱 22H', date='2026-12-28', detail=["콘덴싱 연도 시공", "2중연도 연장·배관 보온재 재시공", "후렉시블 가스 배관 교체", "일산화탄소(CO) 경보기 설치"], photos=7),
+    C(n='rmy5l25ro', slug='seongnam-jungang-dong-hillstate-1cha-l20-33h', area_key='seongnam', work='보일러 교체', loc='경기 성남시 중원구 중앙동 힐스테이트 1차', hood='중앙동', home='아파트', title='성남 중앙동 힐스테이트 1차 보일러 교체 | 귀뚜라미 L20 콘덴싱 33H', brand='귀뚜라미', model_label='귀뚜라미 L20 콘덴싱 33H', date='2026-12-28', detail=["콘덴싱 연도 시공", "실내 온도조절기 설치"], photos=5),
+    C(n='rmy5s3ibj', slug='namyangju-onam-prugio-l20-27h', area_key='namyangju', work='보일러 교체', loc='경기 남양주시 오남읍 오남푸르지오', hood='오남', home='아파트', title='남양주 오남읍 오남푸르지오 보일러 교체 | 귀뚜라미 L20 콘덴싱 27H', brand='귀뚜라미', model_label='귀뚜라미 L20 콘덴싱 27H', date='2026-12-28', detail=["콘덴싱 연도 시공"], photos=5),
+    C(n='rmy8pozlr', slug='namyangju-dasan-hillstate-hwanggeumsan-l20-27h-nc88t', area_key='namyangju', work='보일러 교체', loc='경기 남양주시 다산동 힐스테이트황금산', hood='다산동', home='아파트', title='남양주 다산 힐스테이트황금산 보일러 교체 | 귀뚜라미 L20 콘덴싱 27H · NC-88T 통신변환기', brand='귀뚜라미', model_label='귀뚜라미 L20 콘덴싱 27H', date='2026-12-30', detail=["콘덴싱 연도·연장관 시공", "NC-88T 통신변환기로 기존 각방 제어 유지", "일산화탄소(CO) 경보기 설치", "외부 연도 마감"], photos=8),
+    C(n='rmy9hwpcq', slug='yangcheon-mok-dong-hyosung-parkville-l20-22h', area_key='yangcheon', work='보일러 교체', loc='서울 양천구 목동 효성파크빌', hood='목동', home='', title='양천 목동 효성파크빌 보일러 교체 | 귀뚜라미 L20 콘덴싱 22H', brand='귀뚜라미', model_label='귀뚜라미 L20 콘덴싱 22H', date='2026-12-30', detail=["콘덴싱 연도·연장관 시공", "후렉시블 가스 배관 교체", "가스 밸브 교체", "일산화탄소(CO) 경보기 설치", "외부 연도 마감"], photos=7),
 
 ]
 
