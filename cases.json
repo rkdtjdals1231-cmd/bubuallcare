@@ -1,6 +1,24 @@
 {
  "cases": [
   {
+   "source": "downloads/naver-place-news/20261230/01_경기_남양주시_다산동.jpg",
+   "web": "images/cases/20261230-01.jpg",
+   "region": "경기 남양주시 다산동",
+   "work": "귀뚜라미 L20-27HFN",
+   "date_label": "2026.12.30",
+   "alt": "경기 남양주시 다산동 힐스테이트황금산 귀뚜라미 L20-27HFN 보일러 교체 전후 비교",
+   "caption": "다산동 힐스테이트황금산 귀뚜라미 L20-27HFN 보일러 교체 (NC-88T 통신변환기)"
+  },
+  {
+   "source": "downloads/naver-place-news/20261230/02_서울_양천구_목동.jpg",
+   "web": "images/cases/20261230-02.jpg",
+   "region": "서울 양천구 목동",
+   "work": "귀뚜라미 L20-22HFN",
+   "date_label": "2026.12.30",
+   "alt": "서울 양천구 목동 효성파크빌 귀뚜라미 L20-22HFN 보일러 교체 전후 비교",
+   "caption": "목동 효성파크빌 귀뚜라미 L20-22HFN 보일러 교체"
+  },
+  {
    "source": "downloads/naver-place-news/20261228/01_경기_광주시_태전동.jpg",
    "web": "images/cases/20261228-01.jpg",
    "region": "경기 광주시 태전동",
