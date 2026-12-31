@@ -1,6 +1,33 @@
 {
  "cases": [
   {
+   "source": "downloads/naver-place-news/20261231/01_경기_구리시_교문동.jpg",
+   "web": "images/cases/20261231-01.jpg",
+   "region": "경기 구리시 교문동",
+   "work": "귀뚜라미 L20-22HFN",
+   "date_label": "2026.12.31",
+   "alt": "경기 구리시 교문동 아차산어울림 귀뚜라미 L20-22HFN 보일러 교체 전후 비교",
+   "caption": "교문동 아차산어울림 귀뚜라미 L20-22HFN 보일러 교체 (NC-88T 통신변환기)"
+  },
+  {
+   "source": "downloads/naver-place-news/20261231/02_경기_남양주시_오남읍.jpg",
+   "web": "images/cases/20261231-02.jpg",
+   "region": "경기 남양주시 오남읍",
+   "work": "귀뚜라미 L20-22HFN",
+   "date_label": "2026.12.31",
+   "alt": "경기 남양주시 오남읍 양지리 e편한세상 귀뚜라미 L20-22HFN 보일러 교체 전후 비교",
+   "caption": "오남읍 양지리 e편한세상 귀뚜라미 L20-22HFN 보일러 교체 (NC-88T 통신변환기)"
+  },
+  {
+   "source": "downloads/naver-place-news/20261231/03_경기_남양주시_화도읍.jpg",
+   "web": "images/cases/20261231-03.jpg",
+   "region": "경기 남양주시 화도읍",
+   "work": "귀뚜라미 L20-22HFN",
+   "date_label": "2026.12.31",
+   "alt": "경기 남양주시 화도읍 녹촌리 화도센트럴 우방아이유쉘 귀뚜라미 L20-22HFN 보일러 교체 전후 비교",
+   "caption": "화도읍 화도센트럴 우방아이유쉘 귀뚜라미 L20-22HFN 보일러 교체"
+  },
+  {
    "source": "downloads/naver-place-news/20261230/01_경기_남양주시_다산동.jpg",
    "web": "images/cases/20261230-01.jpg",
    "region": "경기 남양주시 다산동",
