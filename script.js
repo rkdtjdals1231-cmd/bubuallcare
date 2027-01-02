@@ -401,7 +401,7 @@
       }
     });
 
-    fetch('reviews_data.json?v=20270102-3', { cache: 'no-cache' })
+    fetch('reviews_data.json?v=20270102-4', { cache: 'no-cache' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
