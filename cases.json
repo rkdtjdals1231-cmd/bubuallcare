@@ -1,6 +1,33 @@
 {
  "cases": [
   {
+   "source": "downloads/naver-place-news/20270102/01_서울_서초구_서초동_보일러.jpg",
+   "web": "images/cases/20270102-01.jpg",
+   "region": "서울 서초구 서초동",
+   "work": "경동나비엔 NCB354-22KQ",
+   "date_label": "2027.01.02",
+   "alt": "서울 서초구 서초동 린나이에서 경동나비엔 NCB354-22KQ 보일러 교체 전후 비교",
+   "caption": "서초동 경동나비엔 NCB354-22KQ 보일러 교체 (연통·후렉시블 교체)"
+  },
+  {
+   "source": "downloads/naver-place-news/20270102/04_경기_의정부시_민락동.jpg",
+   "web": "images/cases/20270102-02.jpg",
+   "region": "경기 의정부시 민락동",
+   "work": "귀뚜라미 L20-18HFN",
+   "date_label": "2027.01.02",
+   "alt": "경기 의정부시 민락동 민락청구1차 린나이에서 귀뚜라미 L20-18HFN 보일러 교체 전후 비교",
+   "caption": "민락동 민락청구1차 귀뚜라미 L20-18HFN 보일러 교체"
+  },
+  {
+   "source": "downloads/naver-place-news/20270102/05_경기_남양주시_평내동.jpg",
+   "web": "images/cases/20270102-03.jpg",
+   "region": "경기 남양주시 평내동",
+   "work": "귀뚜라미 L11-20HFN",
+   "date_label": "2027.01.02",
+   "alt": "경기 남양주시 평내동 와이즈힐 경동나비엔 TOK에서 귀뚜라미 L11-20HFN 보일러 교체 전후 비교",
+   "caption": "평내동 와이즈힐 귀뚜라미 L11-20HFN 보일러 교체 (후렉시블 교체)"
+  },
+  {
    "source": "downloads/naver-place-news/20261231/01_경기_구리시_교문동.jpg",
    "web": "images/cases/20261231-01.jpg",
    "region": "경기 구리시 교문동",
